@@ -21,7 +21,9 @@
       {{ error() }}
     </p>
   } @else {
-    <app-words-table [words]="words()" />
+    <app-words-table [words]="words()"
+                     (editWord)="onWordEdit($event)"
+                     (deleteWord)="onWordDelete($event)"/>
     <app-pagination
       [currPage]="pageNumber()"
       [totalPages]="totalPages()"

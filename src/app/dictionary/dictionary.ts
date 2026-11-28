@@ -51,7 +51,12 @@ export class Dictionary {
     this.pageNumber.set(page);
     this.reload$.next();
   }
-
+  onWordDelete({ _id, en }: Pick<Word, '_id' | 'en'>) {
+    console.log(_id, en);
+  }
+  onWordEdit(word: Word) {
+    console.log(word);
+  }
   loadStatistics() {
     this.wordsService.fetchStatistics().subscribe({
       next: (total) => this.toStudy.set(total.totalCount),
@@ -113,6 +118,7 @@ export class Dictionary {
     const refreshed$ = this.reload$.pipe(
       map(() => this.searchWords.getRawValue()),
     );
+
     merge(filters$, refreshed$)
       .pipe(
         startWith(this.searchWords.getRawValue()),
