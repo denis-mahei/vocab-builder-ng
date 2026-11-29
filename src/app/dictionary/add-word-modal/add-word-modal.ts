@@ -11,6 +11,7 @@ import { WordFields } from '../../shared/word-fields/word-fields';
 import { Words } from '../words';
 import { WordRequest } from '../../models';
 import { HttpErrorResponse } from '@angular/common/http';
+import { finalize } from 'rxjs';
 
 @Component({
   imports: [ReactiveFormsModule, CategoryPicker, WordFields],
@@ -23,6 +24,7 @@ export class AddWordModal {
   data = inject(DIALOG_DATA);
   private readonly wordService = inject(Words);
   readonly error = signal<string | null>(null);
+  readonly isPending = signal<boolean>(false);
 
   closeModal(): void {
     this.dialogRef.close();
@@ -52,18 +54,24 @@ export class AddWordModal {
 
   addWord(word: WordRequest) {
     this.error.set(null);
-    this.wordService.createWord(word).subscribe({
-      next: (created) => this.dialogRef.close(created),
-      error: (err) => {
-        if (err instanceof HttpErrorResponse) {
-          if (err.status === 409) {
-            this.error.set(err.error.message ?? 'Such a word has already exists!');
-          } else {
-            this.error.set('Oops, something went wrong.');
+    this.isPending.set(true);
+    this.wordService
+      .createWord(word)
+      .pipe(finalize(() => this.isPending.set(false)))
+      .subscribe({
+        next: (created) => this.dialogRef.close(created),
+        error: (err) => {
+          if (err instanceof HttpErrorResponse) {
+            if (err.status === 409) {
+              this.error.set(
+                err.error.message ?? 'Such a word has already exists!',
+              );
+            } else {
+              this.error.set('Oops, something went wrong.');
+            }
           }
-        }
-      },
-    });
+        },
+      });
   }
 
   onSubmit() {
