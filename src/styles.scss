@@ -12,7 +12,7 @@
 @use "logo";
 @use "utilities";
 
-.add-word-modal-pane {
+.modal-panel {
   width: 100%;
   padding-inline: 16px;
   @include tablet {

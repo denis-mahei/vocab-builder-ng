@@ -1,24 +1,6 @@
 @use "breakpoints" as *;
 
-:host {
-  padding: 48px 16px;
-  display: flex;
-  flex-direction: column;
-  background-color: var(--color-accent);
-  border-radius: 15px;
-  position: relative;
-  @include tablet {
-    padding-inline: 64px;
-  }
-}
-
 .add-word-modal {
-  &__close {
-    color: var(--color-white);
-    position: absolute;
-    top: 16px;
-    right: 16px;
-  }
   &__title {
     font-size: 24px;
     color: var(--color-surface);
@@ -36,21 +18,11 @@
     line-height: 1.2;
     font-weight: 400;
   }
-  &__buttons {
-    display: flex;
-    gap: 10px;
-  }
-  &__word-fields {
-    display: block;
-    margin: 32px 0;
-  }
+
   @include tablet {
     &__close {
       top: 20px;
       right: 20px;
-    }
-    &__word-fields {
-      margin: 38px 0 32px;
     }
   }
 }

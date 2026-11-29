@@ -12,9 +12,10 @@ import { Words } from '../words';
 import { WordRequest } from '../../models';
 import { HttpErrorResponse } from '@angular/common/http';
 import { finalize } from 'rxjs';
+import { ModalLayout } from '../../shared/modal-layout/modal-layout';
 
 @Component({
-  imports: [ReactiveFormsModule, CategoryPicker, WordFields],
+  imports: [ReactiveFormsModule, CategoryPicker, WordFields, ModalLayout],
   selector: 'app-add-word-modal',
   styleUrl: './add-word-modal.scss',
   templateUrl: './add-word-modal.html',

@@ -1,13 +1,4 @@
-<button
-  type="button"
-  (click)="closeModal()"
-  class="add-word-modal__close"
-  aria-label="Close modal"
->
-  <svg width="24" height="24" aria-hidden="true">
-    <use href="/icons/sprite.svg#close"></use>
-  </svg>
-</button>
+<app-modal-layout class="add-word-modal">
 <h2 id="add-word-dialog-title" class="add-word-modal__title">Add word</h2>
 @if (error()) {
   <p style="color: tomato">{{ error() }}</p>
@@ -27,8 +18,8 @@
       Such data must be entered in the format I form-II form-III form.
     </p>
   }
-  <app-word-fields [form]="form" class="add-word-modal__word-fields" />
-  <div class="add-word-modal__buttons">
+  <app-word-fields [form]="form"  />
+  <div class="buttons">
     <button
       type="submit"
       class="btn btn--primary-inverse"
@@ -49,3 +40,4 @@
     </button>
   </div>
 </form>
+</app-modal-layout>
