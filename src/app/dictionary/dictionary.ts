@@ -21,6 +21,7 @@ import { Dashboard } from '../shared/dashboard/dashboard';
 import { Dialog } from '@angular/cdk/dialog';
 import { AddWordModal } from './add-word-modal/add-word-modal';
 import { Pagination } from '../shared/pagination/pagination';
+import { EditWordModal } from './edit-word-modal/edit-word-modal';
 
 @Component({
   imports: [WordsTable, Dashboard, Pagination],
@@ -55,7 +56,15 @@ export class Dictionary {
     console.log(_id, en);
   }
   onWordEdit(word: Word) {
-    console.log(word);
+    const dialogRef = this.dialog.open(EditWordModal, {
+      ariaLabelledBy: 'edit-word-dialog-title',
+      panelClass: 'modal-panel',
+      data: { word },
+    });
+    dialogRef.closed.subscribe((result) => {
+      if (!result) return;
+      this.reload$.next();
+    });
   }
   loadStatistics() {
     this.wordsService.fetchStatistics().subscribe({
@@ -65,7 +74,7 @@ export class Dictionary {
 
   addWordDialog(): void {
     const dialogRef = this.dialog.open(AddWordModal, {
-      panelClass: 'add-word-modal-pane',
+      panelClass: 'modal-panel',
       ariaLabelledBy: 'add-word-dialog-title',
       data: {
         categories: this.categories(),

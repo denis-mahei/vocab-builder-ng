@@ -33,4 +33,11 @@ export class Words {
   createWord(word: WordRequest): Observable<Word> {
     return this.http.post<Word>(environment.apiUrl + '/words/create', word);
   }
+
+  edit(id: string, body: Word): Observable<Word> {
+    return this.http.patch<Word>(
+      environment.apiUrl + '/words/edit/' + id,
+      body,
+    );
+  }
 }
