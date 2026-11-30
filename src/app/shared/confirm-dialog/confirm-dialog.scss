@@ -1,0 +1,11 @@
+@use "breakpoints" as *;
+.confirm-dialog {
+  &__title {
+    font-size: 26px;
+    color: var(--color-white);
+    margin-bottom: 32px;
+    @include tablet {
+      font-size: 32px;
+    }
+  }
+}

@@ -40,4 +40,7 @@ export class Words {
       body,
     );
   }
+  delete(id: string) {
+    return this.http.delete(environment.apiUrl + '/words/delete/' + id);
+  }
 }

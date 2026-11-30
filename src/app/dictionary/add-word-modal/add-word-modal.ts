@@ -9,7 +9,7 @@ import {
 import { CategoryPicker } from '../../shared/category-picker/category-picker';
 import { WordFields } from '../../shared/word-fields/word-fields';
 import { Words } from '../words';
-import { WordRequest } from '../../models';
+import { Word, WordRequest } from '../../models';
 import { HttpErrorResponse } from '@angular/common/http';
 import { finalize } from 'rxjs';
 import { ModalLayout } from '../../shared/modal-layout/modal-layout';
@@ -21,17 +21,12 @@ import { ModalLayout } from '../../shared/modal-layout/modal-layout';
   templateUrl: './add-word-modal.html',
 })
 export class AddWordModal {
-  dialogRef = inject<DialogRef>(DialogRef);
-  data = inject(DIALOG_DATA);
   private readonly wordService = inject(Words);
+  readonly dialogRef = inject<DialogRef<Word>>(DialogRef);
+  readonly data = inject(DIALOG_DATA);
   readonly error = signal<string | null>(null);
   readonly isPending = signal<boolean>(false);
-
-  closeModal(): void {
-    this.dialogRef.close();
-  }
-
-  form = new FormGroup({
+  readonly form = new FormGroup({
     category: new FormControl('', {
       nonNullable: true,
       validators: [Validators.required],
@@ -53,12 +48,17 @@ export class AddWordModal {
     }),
   });
 
+  closeModal(): void {
+    this.dialogRef.close();
+  }
+
   addWord(word: WordRequest) {
     this.error.set(null);
     this.isPending.set(true);
     this.wordService
       .createWord(word)
-      .pipe(finalize(() => this.isPending.set(false)))
+      .pipe(
+        finalize(() => this.isPending.set(false)))
       .subscribe({
         next: (created) => this.dialogRef.close(created),
         error: (err) => {

@@ -19,12 +19,11 @@ import { finalize } from 'rxjs';
   templateUrl: './edit-word-modal.html',
 })
 export class EditWordModal {
-  private readonly words = inject(Words);
+  private readonly wordService = inject(Words);
   readonly dialogRef = inject(DialogRef);
   readonly data = inject(DIALOG_DATA);
   protected readonly isPending = signal(false);
-
-  fields = new FormGroup({
+  readonly fields = new FormGroup({
     en: new FormControl(this.data.word.en, {
       nonNullable: true,
     }),
@@ -33,12 +32,14 @@ export class EditWordModal {
     }),
   });
 
+
   closeModal() {
     this.dialogRef.close();
   }
+
   editField(id: string, data: any) {
     this.isPending.set(true);
-    this.words
+    this.wordService
       .edit(id, data)
       .pipe(
         finalize(() => {

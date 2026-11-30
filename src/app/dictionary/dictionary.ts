@@ -22,6 +22,7 @@ import { Dialog } from '@angular/cdk/dialog';
 import { AddWordModal } from './add-word-modal/add-word-modal';
 import { Pagination } from '../shared/pagination/pagination';
 import { EditWordModal } from './edit-word-modal/edit-word-modal';
+import { ConfirmDialog } from '../shared/confirm-dialog/confirm-dialog';
 
 @Component({
   imports: [WordsTable, Dashboard, Pagination],
@@ -53,7 +54,20 @@ export class Dictionary {
     this.reload$.next();
   }
   onWordDelete({ _id, en }: Pick<Word, '_id' | 'en'>) {
-    console.log(_id, en);
+    const dialogRef = this.dialog.open(ConfirmDialog, {
+      ariaLabelledBy: 'confirm-delete-title',
+      panelClass: 'modal-panel',
+      data: { message: `Delete ${en} word?` },
+    });
+    dialogRef.closed.subscribe((result) => {
+      if (!result) return;
+      this.wordsService.delete(_id).subscribe({
+        next: () => {
+          this.loadStatistics();
+          this.reload$.next();
+        },
+      });
+    });
   }
   onWordEdit(word: Word) {
     const dialogRef = this.dialog.open(EditWordModal, {

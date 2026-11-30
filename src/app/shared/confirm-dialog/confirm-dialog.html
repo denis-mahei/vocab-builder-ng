@@ -1,0 +1,21 @@
+<app-modal-layout>
+  <h2 class="confirm-dialog__title" id="confirm-delete-title">
+    {{ data.message }}
+  </h2>
+  <div class="buttons">
+    <button
+      type="button"
+      class="btn btn--secondary-inverse"
+      (click)="confirm()"
+    >
+      Delete
+    </button>
+    <button
+      type="button"
+      class="btn btn--primary-inverse"
+      (click)="closeDialog()"
+    >
+      Cancel
+    </button>
+  </div>
+</app-modal-layout>
