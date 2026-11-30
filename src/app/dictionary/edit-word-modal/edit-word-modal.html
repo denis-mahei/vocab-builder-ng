@@ -1,0 +1,17 @@
+<app-modal-layout>
+  <form [formGroup]="fields" (ngSubmit)="onSubmit()">
+    <app-word-fields [form]="fields" />
+    <div class="buttons">
+      <button type="submit" class="btn btn--primary-inverse" [disabled]="">
+        Save
+      </button>
+      <button
+        type="button"
+        class="btn btn--secondary-inverse"
+        (click)="closeModal()"
+      >
+        Cancel
+      </button>
+    </div>
+  </form>
+</app-modal-layout>

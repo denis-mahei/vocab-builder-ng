@@ -1,0 +1,39 @@
+@use "breakpoints" as *;
+
+.filters {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+
+  @include tablet {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  &__search-wrapper{
+    position: relative;
+  }
+
+  &__input {
+    padding: 12px 52px 12px 24px;
+    height: 48px;
+    @include tablet {
+      width: 274px;
+    }
+
+    &::-webkit-search-cancel-button {
+      appearance: none;
+    }
+  }
+
+  &__icon {
+    position: absolute;
+    top: 50%;
+    right: 24px;
+    translate: 0 -50%;
+    pointer-events: none;
+  }
+}
+
+

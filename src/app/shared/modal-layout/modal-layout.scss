@@ -1,0 +1,20 @@
+@use 'breakpoints' as *;
+
+:host {
+  padding: 48px 16px;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--color-accent);
+  border-radius: 15px;
+  position: relative;
+  @include tablet {
+    padding-inline: 64px;
+  }
+}
+
+.modal__close {
+  color: var(--color-white);
+  position: absolute;
+  top: 16px;
+  right: 16px;
+}

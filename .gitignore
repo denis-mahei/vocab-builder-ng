@@ -20,6 +20,7 @@ yarn-error.log
 .settings/
 *.sublime-workspace
 req.http
+http-client.env.json
 
 # Visual Studio Code
 .vscode/*
@@ -43,3 +44,4 @@ __screenshots__/
 # System files
 .DS_Store
 Thumbs.db
+recap.md

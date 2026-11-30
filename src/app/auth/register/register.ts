@@ -63,7 +63,6 @@ export class Register {
   onSubmit() {
     this.auth.signUp(this.registerForm.getRawValue()).subscribe({
       next: () => this.router.navigate(['/dictionary']),
-      error: (err) => console.log(err.message),
     });
   }
 

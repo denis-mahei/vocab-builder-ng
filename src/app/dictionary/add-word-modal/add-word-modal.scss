@@ -1,0 +1,28 @@
+@use "breakpoints" as *;
+
+.add-word-modal {
+  &__title {
+    font-size: 24px;
+    color: var(--color-surface);
+    margin-bottom: 16px;
+  }
+  &__text {
+    color: var(--color-surface);
+    font-weight: 400;
+    margin-bottom: 16px;
+  }
+  &__hint {
+    font-size: 10px;
+    color: var(--color-surface);
+    margin-top: 8px;
+    line-height: 1.2;
+    font-weight: 400;
+  }
+
+  @include tablet {
+    &__close {
+      top: 20px;
+      right: 20px;
+    }
+  }
+}

@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg">
-  <symbol id="close" width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="close" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
     <path d="M24 8L8 24" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor" />
     <path d="M8 8L24 24" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor" />
   </symbol>
@@ -18,12 +18,12 @@
       d="M12.5 10C12.5 11.3807 11.3807 12.5 10 12.5C8.61929 12.5 7.5 11.3807 7.5 10C7.5 8.61929 8.61929 7.5 10 7.5C11.3807 7.5 12.5 8.61929 12.5 10Z"
       stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#121417"/>
   </symbol>
-  <symbol id="edit" width="20" height="20" viewBox="0 0 20 20" fill="none">
+  <symbol id="edit" viewBox="0 0 20 20" fill="none">
     <path
       d="M2.08325 17.9167L4.90356 17.6033C5.24813 17.565 5.42042 17.5459 5.58146 17.4937C5.72433 17.4475 5.86029 17.3821 5.98566 17.2995C6.12696 17.2063 6.24954 17.0837 6.49469 16.8386L17.4999 5.83332C18.4204 4.91285 18.4204 3.42046 17.4999 2.49999C16.5795 1.57951 15.0871 1.57951 14.1666 2.49999L3.16136 13.5052C2.91621 13.7504 2.79363 13.8729 2.70045 14.0142C2.61778 14.1396 2.55243 14.2756 2.50618 14.4185C2.45405 14.5795 2.43491 14.7518 2.39662 15.0964L2.08325 17.9167Z"
       stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor" stroke-opacity="0.5"/>
   </symbol>
-  <symbol id="trash" width="20" height="20" viewBox="0 0 20 20" fill="none">
+  <symbol id="trash" viewBox="0 0 20 20" fill="none">
     <path d="M7.5 2.5H12.5M8.33333 8.75V12.9167M11.6667 8.75V12.9167" stroke-width="1.8" stroke-linecap="round"
           stroke-linejoin="round" stroke="currentColor" stroke-opacity="0.5"/>
     <path
@@ -49,7 +49,7 @@
     <path d="M10 13.752L3.75 7.50195L4.625 6.62695L10 12.002L15.375 6.62695L16.25 7.50195L10 13.752Z" stroke-width="3"
           stroke="currentColor" mask="url(#stroke0_2_23)"/>
   </symbol>
-  <symbol id="search" width="20" height="20" viewBox="0 0 20 20" fill="none">
+  <symbol id="search" viewBox="0 0 20 20" fill="none">
     <path
       d="M15.8333 9.16667C15.8333 12.8486 12.8486 15.8333 9.16667 15.8333C5.48477 15.8333 2.5 12.8486 2.5 9.16667C2.5 5.48477 5.48477 2.5 9.16667 2.5C12.8486 2.5 15.8333 5.48477 15.8333 9.16667Z"
       stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
@@ -82,13 +82,13 @@
       d="M7.99992 14.6667C4.31792 14.6667 1.33325 11.682 1.33325 8C1.33325 4.318 4.31792 1.33333 7.99992 1.33333C11.6819 1.33333 14.6666 4.318 14.6666 8C14.6666 11.682 11.6819 14.6667 7.99992 14.6667ZM7.22925 10.99L11.9426 6.276L10.9999 5.33333L7.22925 9.10467L5.34325 7.21867L4.40058 8.16133L7.22925 10.99Z"
       fill="currentColor"/>
   </symbol>
-  <symbol id="flag-ua" width="32" height="32" viewBox="0 0 32 32" fill="none">
+  <symbol id="flag-ua" viewBox="0 0 32 32" fill="none">
     <path
       d="M16 32C24.8366 32 32 24.8366 32 16C32 7.16344 24.8366 0 16 0C7.16344 0 0 7.16344 0 16C0 24.8366 7.16344 32 16 32Z"
       fill="#FFDA44"/>
     <path d="M0 16C0 7.1635 7.1635 0 16 0C24.8365 0 32 7.1635 32 16" fill="#338AF3"/>
   </symbol>
-  <symbol id="flag-uk" width="32" height="32" viewBox="0 0 32 32" fill="none">
+  <symbol id="flag-uk" viewBox="0 0 32 32" fill="none">
     <path
       d="M16 32C24.8366 32 32 24.8366 32 16C32 7.16344 24.8366 0 16 0C7.16344 0 0 7.16344 0 16C0 24.8366 7.16344 32 16 32Z"
       fill="#F0F0F0"/>
@@ -123,5 +123,19 @@
     <line x1="5.86914" y1="17" x2="30.9996" y2="17" stroke-width="2" stroke-linecap="round" stroke="#121417"></line>
     <line x1="13.5215" y1="10.3333" x2="30.9997" y2="10.3333" stroke-width="2" stroke-linecap="round"
           stroke="#121417"></line>
+  </symbol>
+  <symbol id="start" width="16" height="16" viewBox="0 0 16 16" fill="none">
+    <path d="M11.7267 12L12.6667 11.06L9.61341 8L12.6667 4.94L11.7267 4L7.72675 8L11.7267 12Z" fill="currentColor" />
+    <path d="M7.33344 12L8.27344 11.06L5.2201 8L8.27344 4.94L7.33344 4L3.33344 8L7.33344 12Z" fill="currentColor" />
+  </symbol>
+  <symbol id="end" width="16" height="16" viewBox="0 0 16 16" fill="none">
+    <path d="M4.27337 4L3.33337 4.94L6.38671 8L3.33337 11.06L4.27337 12L8.27337 8L4.27337 4Z" fill="currentColor" />
+    <path d="M8.66668 4L7.72668 4.94L10.78 8L7.72668 11.06L8.66668 12L12.6667 8L8.66668 4Z" fill="currentColor" />
+  </symbol>
+  <symbol id="prev" width="16" height="16" viewBox="0 0 16 16" fill="none">
+    <path d="M10.06 12L11 11.06L7.94667 8L11 4.94L10.06 4L6.06 8L10.06 12Z" fill="currentColor" />
+  </symbol>
+  <symbol id="next" width="16" height="16" viewBox="0 0 16 16" fill="none">
+    <path d="M6.94 4L6 4.94L9.05333 8L6 11.06L6.94 12L10.94 8L6.94 4Z" fill="currentColor" />
   </symbol>
 </svg>
