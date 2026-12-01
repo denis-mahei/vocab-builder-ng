@@ -15,7 +15,7 @@ import {
   switchMap,
   tap,
 } from 'rxjs';
-import { WordsTable } from '../shared/words-table/words-table';
+import { WordsTable } from './words-table/words-table';
 import { FormControl, FormGroup } from '@angular/forms';
 import { Dashboard } from '../shared/dashboard/dashboard';
 import { Dialog } from '@angular/cdk/dialog';

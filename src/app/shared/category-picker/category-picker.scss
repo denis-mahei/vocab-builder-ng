@@ -81,8 +81,8 @@
   }
 
   &__chevron {
-    color: var(--color-accent);
-    transition: rotate 0.2s ease-in-out;
+    transition-property: rotate, color;
+    transition: 0.2s ease-in-out;
   }
 
   &__select {
@@ -93,6 +93,11 @@
     background-color: transparent;
     cursor: pointer;
   }
+
+  &:hover .category-picker__chevron {
+    color: var(--color-accent);
+  }
+
   &--inverse &__select {
     color: var(--color-surface);
     border-color: var(--color-border-modal);
@@ -105,6 +110,9 @@
     }
   }
   &--inverse &__chevron {
+    color: var(--color-border);
+  }
+  &--inverse:hover &__chevron {
     color: var(--color-surface);
   }
   &--inverse &__radio {
