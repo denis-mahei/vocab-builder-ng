@@ -3,6 +3,7 @@ import { HttpClient } from '@angular/common/http';
 import { environment } from '../../environments/environment';
 import {
   Word,
+  WordOwn,
   WordRequest,
   WordsParams,
   WordsResponse,
@@ -14,10 +15,22 @@ import { Observable } from 'rxjs';
 export class Words {
   private http = inject(HttpClient);
 
-  fetchOwnWords(params: WordsParams): Observable<WordsResponse> {
-    return this.http.get<WordsResponse>(environment.apiUrl + '/words/own', {
-      params,
-    });
+  fetchOwnWords(params: WordsParams): Observable<WordsResponse<WordOwn>> {
+    return this.http.get<WordsResponse<WordOwn>>(
+      environment.apiUrl + '/words/own',
+      {
+        params,
+      },
+    );
+  }
+
+  fetchAllWords(params: WordsParams): Observable<WordsResponse<Word>> {
+    return this.http.get<WordsResponse<Word>>(
+      environment.apiUrl + '/words/all',
+      {
+        params,
+      },
+    );
   }
 
   fetchCategories(): Observable<string[]> {
@@ -30,12 +43,12 @@ export class Words {
     );
   }
 
-  createWord(word: WordRequest): Observable<Word> {
-    return this.http.post<Word>(environment.apiUrl + '/words/create', word);
+  createWord(word: WordRequest): Observable<WordOwn> {
+    return this.http.post<WordOwn>(environment.apiUrl + '/words/create', word);
   }
 
-  edit(id: string, body: Word): Observable<Word> {
-    return this.http.patch<Word>(
+  edit(id: string, body: WordRequest): Observable<WordOwn> {
+    return this.http.patch<WordOwn>(
       environment.apiUrl + '/words/edit/' + id,
       body,
     );

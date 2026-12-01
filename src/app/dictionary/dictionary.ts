@@ -1,6 +1,6 @@
 import { Component, inject, signal } from '@angular/core';
 import { Words } from './words';
-import { Word, WordsParams } from '../models';
+import { WordOwn, WordsParams } from '../models';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import {
   catchError,
@@ -34,7 +34,7 @@ export class Dictionary {
   private readonly reload$ = new Subject<void>();
   private readonly wordsService = inject(Words);
   private readonly dialog = inject(Dialog);
-  readonly words = signal<Word[]>([]);
+  readonly words = signal<WordOwn[]>([]);
   readonly categories = signal<string[]>([]);
   readonly toStudy = signal<number | null>(null);
   readonly totalPages = signal<number>(1);
@@ -53,7 +53,7 @@ export class Dictionary {
     this.pageNumber.set(page);
     this.reload$.next();
   }
-  onWordDelete({ _id, en }: Pick<Word, '_id' | 'en'>) {
+  onWordDelete({ _id, en }: Pick<WordOwn, '_id' | 'en'>) {
     const dialogRef = this.dialog.open(ConfirmDialog, {
       ariaLabelledBy: 'confirm-delete-title',
       panelClass: 'modal-panel',
@@ -69,7 +69,7 @@ export class Dictionary {
       });
     });
   }
-  onWordEdit(word: Word) {
+  onWordEdit(word: WordOwn) {
     const dialogRef = this.dialog.open(EditWordModal, {
       ariaLabelledBy: 'edit-word-dialog-title',
       panelClass: 'modal-panel',

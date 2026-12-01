@@ -9,7 +9,7 @@ import {
   Validators,
 } from '@angular/forms';
 import { Words } from '../words';
-import { Word, WordRequest } from '../../models';
+import { WordOwn, WordRequest } from '../../models';
 import { finalize } from 'rxjs';
 
 @Component({
@@ -32,12 +32,11 @@ export class EditWordModal {
     }),
   });
 
-
   closeModal() {
     this.dialogRef.close();
   }
 
-  editField(id: string, data: any) {
+  editField(id: string, data: WordRequest) {
     this.isPending.set(true);
     this.wordService
       .edit(id, data)
