@@ -12,14 +12,15 @@
         [id]="`${fieldsId}-ua`"
         formControlName="ua"
         class="input input--modal"
+        [aria-describedby]="`${fieldsId}-ua-error`"
       />
       @if (inputError('ua')) {
-        <div>
+        <div [id]="`${fieldsId}-ua-error`">
           @if (isError('ua', 'required')) {
-            <p>Enter the word in Ukrainian</p>
+            <p class="input__hint input__hint--error">Enter the word in Ukrainian</p>
           }
           @if (isError('ua', 'pattern')) {
-            <p>Use Ukrainian letters only!</p>
+            <p class="input__hint input__hint--error">Use Ukrainian letters only!</p>
           }
         </div>
       }
@@ -38,14 +39,15 @@
         [id]="`${fieldsId}-en`"
         formControlName="en"
         class="input input--modal"
+        [aria-describedby]="`${fieldsId}-en-error`"
       />
       @if (inputError('en')) {
-        <div>
+        <div [id]="`${fieldsId}-en-error`">
           @if (isError('en', 'required')) {
-            <p>Enter the word in English</p>
+            <p class="input__hint input__hint--error">Enter the word in English</p>
           }
           @if (isError('en', 'pattern')) {
-            <p>Use English letters only</p>
+            <p class="input__hint input__hint--error">Use English letters only</p>
           }
         </div>
       }

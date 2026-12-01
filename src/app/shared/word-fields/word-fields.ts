@@ -10,7 +10,7 @@ import { _IdGenerator } from '@angular/cdk/a11y';
 })
 export class WordFields {
   readonly fieldsId = inject(_IdGenerator).getId('word-');
-  form = input.required<FormGroup>();
+  readonly form = input.required<FormGroup>();
 
   inputError(lang: 'ua' | 'en'): boolean {
     return (

@@ -1,4 +1,4 @@
-@use "breakpoints" as *;
+@use 'breakpoints' as *;
 
 .category-picker {
   display: flex;
@@ -27,7 +27,7 @@
   }
 
   &__radio::before {
-    content: "";
+    content: '';
     width: 10px;
     height: 10px;
     border-radius: 50%;
@@ -135,7 +135,8 @@
     display: none;
   }
 
-  .category-picker__select-wrapper:has(.category-picker__select:open) .category-picker__chevron {
+  .category-picker__select-wrapper:has(.category-picker__select:open)
+    .category-picker__chevron {
     rotate: -180deg;
   }
 
@@ -147,11 +148,12 @@
     border: none;
     border-radius: 15px;
     background-color: var(--color-white);
-    box-shadow: 0 12px 28px #26213926;
+    box-shadow: var(--shadow);
   }
 
   .category-picker__select option {
     padding: 0;
+    font-weight: 500;
     color: var(--color-text-muted);
     cursor: pointer;
 
@@ -178,5 +180,3 @@
     }
   }
 }
-
-
