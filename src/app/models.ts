@@ -56,6 +56,12 @@ export type WordsParams = {
   limit: number;
 };
 
+export interface WordsFilters {
+  term?: string;
+  category?: string;
+  isIrregular?: boolean;
+}
+
 export interface WordStatisticsResponse {
   totalCount: number;
 }

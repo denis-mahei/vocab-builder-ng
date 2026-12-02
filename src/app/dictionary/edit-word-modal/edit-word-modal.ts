@@ -8,7 +8,7 @@ import {
   ReactiveFormsModule,
   Validators,
 } from '@angular/forms';
-import { Words } from '../words';
+import { Words } from '../../words/words';
 import { WordOwn, WordRequest } from '../../models';
 import { finalize } from 'rxjs';
 

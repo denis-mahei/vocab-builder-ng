@@ -1,6 +1,6 @@
 import { Component, inject, signal } from '@angular/core';
-import { Words } from './words';
-import { WordOwn, WordsParams } from '../models';
+import { Words } from '../words/words';
+import { WordOwn, WordsFilters, WordsParams } from '../models';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import {
   catchError,
@@ -23,6 +23,7 @@ import { AddWordModal } from './add-word-modal/add-word-modal';
 import { Pagination } from '../shared/pagination/pagination';
 import { EditWordModal } from './edit-word-modal/edit-word-modal';
 import { ConfirmDialog } from '../shared/confirm-dialog/confirm-dialog';
+import { wordsParams } from '../words/words-params';
 
 @Component({
   imports: [WordsTable, Dashboard, Pagination],
@@ -101,23 +102,6 @@ export class Dictionary {
     });
   }
 
-  private buildParams(params: {
-    term?: string;
-    category?: string;
-    isIrregular?: boolean;
-  }): WordsParams {
-    const query = params.term?.trim();
-    return {
-      page: this.pageNumber(),
-      limit: 7,
-      ...(query ? { keyword: query } : {}),
-      ...(params.category ? { category: params.category } : {}),
-      ...(params.category === 'verb'
-        ? { isIrregular: params.isIrregular }
-        : {}),
-    };
-  }
-
   constructor() {
     this.loadStatistics();
 
@@ -145,7 +129,7 @@ export class Dictionary {
     merge(filters$, refreshed$)
       .pipe(
         startWith(this.searchWords.getRawValue()),
-        map((filters): WordsParams => this.buildParams(filters)),
+        map((filters): WordsParams => wordsParams(filters, this.pageNumber())),
         tap(() => this.error.set(null)),
         switchMap((params) =>
           this.wordsService.fetchOwnWords(params).pipe(

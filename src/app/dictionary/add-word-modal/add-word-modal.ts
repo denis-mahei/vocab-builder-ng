@@ -8,7 +8,7 @@ import {
 } from '@angular/forms';
 import { CategoryPicker } from '../../shared/category-picker/category-picker';
 import { WordFields } from '../../shared/word-fields/word-fields';
-import { Words } from '../words';
+import { Words } from '../../words/words';
 import { WordOwn, WordRequest } from '../../models';
 import { HttpErrorResponse } from '@angular/common/http';
 import { finalize } from 'rxjs';
