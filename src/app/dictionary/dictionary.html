@@ -2,7 +2,7 @@
   <app-dashboard
     [categories]="categories()"
     [form]="searchWords"
-    [toStudy]="toStudy()"
+    [toStudy]="statisticsService.toStudy()"
     class="dictionary__dashboard"
   >
     <button type="button" class="text-btn" (click)="addWordDialog()">

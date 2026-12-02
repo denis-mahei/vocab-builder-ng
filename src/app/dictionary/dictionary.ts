@@ -24,6 +24,7 @@ import { Pagination } from '../shared/pagination/pagination';
 import { EditWordModal } from './edit-word-modal/edit-word-modal';
 import { ConfirmDialog } from '../shared/confirm-dialog/confirm-dialog';
 import { wordsParams } from '../words/words-params';
+import { Statistics } from '../words/statistics';
 
 @Component({
   imports: [WordsTable, Dashboard, Pagination],
@@ -34,10 +35,10 @@ import { wordsParams } from '../words/words-params';
 export class Dictionary {
   private readonly reload$ = new Subject<void>();
   private readonly wordsService = inject(Words);
+  protected readonly statisticsService = inject(Statistics);
   private readonly dialog = inject(Dialog);
   readonly words = signal<WordOwn[]>([]);
   readonly categories = signal<string[]>([]);
-  readonly toStudy = signal<number | null>(null);
   readonly totalPages = signal<number>(1);
   readonly pageNumber = signal<number>(1);
 
@@ -49,6 +50,7 @@ export class Dictionary {
     category: new FormControl('', { nonNullable: true }),
     isIrregular: new FormControl(false, { nonNullable: true }),
   });
+
 
   onPageChange(page: number) {
     this.pageNumber.set(page);
@@ -64,7 +66,7 @@ export class Dictionary {
       if (!result) return;
       this.wordsService.delete(_id).subscribe({
         next: () => {
-          this.loadStatistics();
+          this.statisticsService.refresh();
           this.reload$.next();
         },
       });
@@ -81,11 +83,6 @@ export class Dictionary {
       this.reload$.next();
     });
   }
-  loadStatistics() {
-    this.wordsService.fetchStatistics().subscribe({
-      next: (total) => this.toStudy.set(total.totalCount),
-    });
-  }
 
   addWordDialog(): void {
     const dialogRef = this.dialog.open(AddWordModal, {
@@ -97,13 +94,13 @@ export class Dictionary {
     });
     dialogRef.closed.subscribe((result) => {
       if (!result) return;
-      this.loadStatistics();
+      this.statisticsService.refresh();
       this.reload$.next();
     });
   }
 
   constructor() {
-    this.loadStatistics();
+    this.statisticsService.refresh();
 
     this.wordsService.fetchCategories().subscribe({
       next: (category) => this.categories.set(category),
