@@ -25,6 +25,7 @@ import { EditWordModal } from './edit-word-modal/edit-word-modal';
 import { ConfirmDialog } from '../shared/confirm-dialog/confirm-dialog';
 import { wordsParams } from '../words/words-params';
 import { Statistics } from '../words/statistics';
+import { wordsFiltersForm } from '../words/words-filters-form';
 
 @Component({
   imports: [WordsTable, Dashboard, Pagination],
@@ -41,15 +42,10 @@ export class Dictionary {
   readonly categories = signal<string[]>([]);
   readonly totalPages = signal<number>(1);
   readonly pageNumber = signal<number>(1);
+  protected readonly searchWords = wordsFiltersForm()
 
   isLoading = signal(true);
   error = signal<string | null>(null);
-
-  readonly searchWords = new FormGroup({
-    term: new FormControl('', { nonNullable: true }),
-    category: new FormControl('', { nonNullable: true }),
-    isIrregular: new FormControl(false, { nonNullable: true }),
-  });
 
 
   onPageChange(page: number) {
