@@ -1,9 +1,9 @@
 <div class="container">
   <app-dashboard
-    [categories]="categories()"
+    [categories]="categoriesService.categories()"
     [form]="searchWords"
     [toStudy]="statisticsService.toStudy()"
-    class="dictionary__dashboard"
+    class="dashboard"
   >
     <button type="button" class="text-btn" (click)="addWordDialog()">
       Add word

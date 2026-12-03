@@ -26,6 +26,7 @@ import { ConfirmDialog } from '../shared/confirm-dialog/confirm-dialog';
 import { wordsParams } from '../words/words-params';
 import { Statistics } from '../words/statistics';
 import { wordsFiltersForm } from '../words/words-filters-form';
+import { Categories } from '../words/categories';
 
 @Component({
   imports: [WordsTable, Dashboard, Pagination],
@@ -37,16 +38,16 @@ export class Dictionary {
   private readonly reload$ = new Subject<void>();
   private readonly wordsService = inject(Words);
   protected readonly statisticsService = inject(Statistics);
+  protected readonly categoriesService = inject(Categories);
+  protected readonly searchWords = wordsFiltersForm();
   private readonly dialog = inject(Dialog);
   readonly words = signal<WordOwn[]>([]);
-  readonly categories = signal<string[]>([]);
+
   readonly totalPages = signal<number>(1);
   readonly pageNumber = signal<number>(1);
-  protected readonly searchWords = wordsFiltersForm()
 
   isLoading = signal(true);
   error = signal<string | null>(null);
-
 
   onPageChange(page: number) {
     this.pageNumber.set(page);
@@ -85,7 +86,7 @@ export class Dictionary {
       panelClass: 'modal-panel',
       ariaLabelledBy: 'add-word-dialog-title',
       data: {
-        categories: this.categories(),
+        categories: this.categoriesService.categories(),
       },
     });
     dialogRef.closed.subscribe((result) => {
@@ -97,11 +98,6 @@ export class Dictionary {
 
   constructor() {
     this.statisticsService.refresh();
-
-    this.wordsService.fetchCategories().subscribe({
-      next: (category) => this.categories.set(category),
-      error: () => this.error.set('Oops, something went wrong'),
-    });
 
     const filters$ = this.searchWords.valueChanges.pipe(
       debounceTime(200),
