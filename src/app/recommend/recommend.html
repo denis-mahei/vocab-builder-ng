@@ -1,3 +1,8 @@
 <div class="container">
-
+  <app-dashboard
+    [toStudy]="statisticsService.toStudy()"
+    [categories]="categoriesService.categories()"
+    [form]="searchWords"
+    class="dashboard"
+  />
 </div>

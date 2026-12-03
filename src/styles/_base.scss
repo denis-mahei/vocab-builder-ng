@@ -33,5 +33,9 @@ body {
   line-height: 1.5;
 }
 
-
-
+.dashboard {
+  margin: 32px 0;
+  @include tablet {
+    margin: 80px 0 28px;
+  }
+}
