@@ -1,6 +1,6 @@
 @use 'breakpoints' as *;
 
-.wrapper {
+.table-wrapper {
   margin-bottom: 32px;
   @include tablet {
     background-color: var(--color-white);
@@ -50,11 +50,16 @@
         width: 22.8%;
       }
     }
-
-    &--category {
+    &--mobile-hidden {
       display: none;
       @include tablet {
         display: table-cell;
+      }
+    }
+
+    &--category {
+      width: 27.7%;
+      @include tablet {
         width: 22.6%;
       }
       @include desktop {
@@ -102,7 +107,7 @@
     cursor: pointer;
     padding: 2px 4px;
     color: var(--color-text-muted);
-    transition: color .2s ease;
+    transition: color 0.2s ease;
     &:hover {
       color: var(--color-text);
     }
@@ -150,4 +155,3 @@ td {
     font-size: 20px;
   }
 }
-

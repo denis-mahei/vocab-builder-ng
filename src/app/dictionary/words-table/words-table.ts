@@ -1,9 +1,10 @@
 import { Component, input, output } from '@angular/core';
 import { WordOwn } from '../../models';
 import { CdkMenu, CdkMenuItem, CdkMenuTrigger } from '@angular/cdk/menu';
+import { TitleCasePipe } from '@angular/common';
 
 @Component({
-  imports: [CdkMenuTrigger, CdkMenu, CdkMenuItem],
+  imports: [CdkMenuTrigger, CdkMenu, CdkMenuItem, TitleCasePipe],
   selector: 'app-words-table',
   styleUrl: './words-table.scss',
   templateUrl: './words-table.html',

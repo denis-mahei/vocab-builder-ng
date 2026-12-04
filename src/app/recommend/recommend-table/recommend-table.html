@@ -1,0 +1,53 @@
+<div class="table-wrapper">
+  <table class="table">
+    <caption class="visually-hidden">
+      Recommend table
+    </caption>
+    <thead>
+      <tr>
+        <th scope="col" class="table__th table__th--words">
+          <span class="table__flag"
+            >Words
+            <svg class="table__flag-icon" aria-hidden="true">
+              <use href="/icons/sprite.svg#flag-uk"></use>
+            </svg>
+          </span>
+        </th>
+        <th scope="col" class="table__th table__th--translation">
+          <span class="table__flag">
+            Translation
+            <svg class="table__flag-icon" aria-hidden="true">
+              <use href="/icons/sprite.svg#flag-ua"></use>
+            </svg>
+          </span>
+        </th>
+        <th class="table__th table__th--category" scope="col">Category</th>
+        <th class="table__th" scope="col">
+          <span class="visually-hidden">actions</span>
+        </th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (word of words(); track word._id) {
+        <tr>
+          <td>
+            {{ word.en }}
+          </td>
+          <td>
+            {{ word.ua }}
+          </td>
+          <td>
+            {{ word.category | titlecase }}
+          </td>
+          <td>
+            <button type="button" class="text-btn">
+              <svg width="20" height="20" aria-hidden="true" class="text-btn__icon">
+                  <use href="/icons/sprite.svg#arrow"></use>
+              </svg>
+            </button>
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>

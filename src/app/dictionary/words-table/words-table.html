@@ -1,4 +1,4 @@
-<div class="wrapper">
+<div class="table-wrapper">
   <table class="table">
     <caption class="visually-hidden">
       Words table
@@ -21,7 +21,12 @@
             </svg>
           </span>
         </th>
-        <th class="table__th table__th--category" scope="col">Category</th>
+        <th
+          class="table__th table__th--category table__th--category table__th--mobile-hidden"
+          scope="col"
+        >
+          Category
+        </th>
         <th class="table__th table__th--progress" scope="col">Progress</th>
         <th class="table__th" scope="col">
           <span class="visually-hidden">actions</span>
@@ -33,7 +38,11 @@
         <tr>
           <td lang="en">{{ word.en }}</td>
           <td lang="uk">{{ word.ua }}</td>
-          <td class="table__th--category">{{ word.category }}</td>
+          <td
+            class="table__th--category table__th--category table__th--mobile-hidden"
+          >
+            {{ word.category | titlecase }}
+          </td>
           <td>{{ word.progress }}%</td>
           <td class="table__actions">
             <button

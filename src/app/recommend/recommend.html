@@ -5,4 +5,11 @@
     [form]="searchWords"
     class="dashboard"
   />
+  @if (isLoading()) {
+    <p>Loading...</p>
+  } @else if (error()) {
+    <p>{{ error() }}</p>
+  } @else {
+    <app-recommend-table [words]="words()" />
+  }
 </div>
