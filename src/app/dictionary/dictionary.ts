@@ -51,7 +51,6 @@ export class Dictionary {
   protected readonly searchWords = wordsFiltersForm();
   private readonly dialog = inject(Dialog);
   readonly words = signal<WordOwn[]>([]);
-
   readonly totalPages = signal<number>(1);
   readonly pageNumber = signal<number>(1);
 

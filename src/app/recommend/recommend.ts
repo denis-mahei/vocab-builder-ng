@@ -1,4 +1,4 @@
-import { Component, inject, input, signal } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { Statistics } from '../words/statistics';
 import { Dashboard } from '../shared/dashboard/dashboard';
 import { Categories } from '../words/categories';
@@ -20,6 +20,7 @@ import {
 import { wordsParams } from '../words/words-params';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { WordsTable } from '../shared/words-table/words-table';
+import { HttpErrorResponse } from '@angular/common/http';
 
 @Component({
   imports: [Dashboard, WordsTable],
@@ -36,6 +37,21 @@ export class Recommend {
   readonly pageNumber = signal<number>(1);
   readonly error = signal<string | null>(null);
   readonly isLoading = signal(true);
+
+  addWord(id: string) {
+    this.wordsService.addToDictionary(id).subscribe({
+      next: () => {
+        this.statisticsService.refresh();
+      },
+      error: (err) => {
+        if (err instanceof HttpErrorResponse) {
+          if (err.status === 409) {
+            console.log('Such a word exists');
+          }
+        }
+      },
+    });
+  }
 
   constructor() {
     this.statisticsService.refresh();

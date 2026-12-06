@@ -2,6 +2,7 @@
 
 .recommend {
   &__add-word {
+    cursor: pointer;
     display: inline-flex;
     @include tablet {
       flex-direction: column;

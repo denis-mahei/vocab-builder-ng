@@ -56,4 +56,10 @@ export class Words {
   delete(id: string) {
     return this.http.delete(environment.apiUrl + '/words/delete/' + id);
   }
+  addToDictionary(id: string): Observable<WordOwn> {
+    return this.http.post<WordOwn>(
+      environment.apiUrl + '/words/add/' + id,
+      null,
+    );
+  }
 }
