@@ -19,10 +19,10 @@ import {
 } from 'rxjs';
 import { wordsParams } from '../words/words-params';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { RecommendTable } from './recommend-table/recommend-table';
+import { WordsTable } from '../shared/words-table/words-table';
 
 @Component({
-  imports: [Dashboard, RecommendTable],
+  imports: [Dashboard, WordsTable],
   selector: 'app-recommend',
   styleUrl: './recommend.scss',
   templateUrl: './recommend.html',

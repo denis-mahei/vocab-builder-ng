@@ -1,6 +1,6 @@
 import { Component, inject, signal } from '@angular/core';
 import { Words } from '../words/words';
-import { WordOwn, WordsFilters, WordsParams } from '../models';
+import { WordOwn, WordsParams } from '../models';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import {
   catchError,
@@ -15,8 +15,7 @@ import {
   switchMap,
   tap,
 } from 'rxjs';
-import { WordsTable } from './words-table/words-table';
-import { FormControl, FormGroup } from '@angular/forms';
+import { WordsTable } from '../shared/words-table/words-table';
 import { Dashboard } from '../shared/dashboard/dashboard';
 import { Dialog } from '@angular/cdk/dialog';
 import { AddWordModal } from './add-word-modal/add-word-modal';
@@ -27,9 +26,19 @@ import { wordsParams } from '../words/words-params';
 import { Statistics } from '../words/statistics';
 import { wordsFiltersForm } from '../words/words-filters-form';
 import { Categories } from '../words/categories';
+import { CdkMenu, CdkMenuItem, CdkMenuTrigger } from '@angular/cdk/menu';
 
 @Component({
-  imports: [WordsTable, Dashboard, Pagination],
+  imports: [
+    WordsTable,
+    Dashboard,
+    Pagination,
+    CdkMenu,
+    CdkMenuItem,
+    CdkMenuTrigger,
+    CdkMenu,
+    CdkMenuItem,
+  ],
   selector: 'app-dictionary',
   styleUrl: './dictionary.scss',
   templateUrl: './dictionary.html',
@@ -57,7 +66,7 @@ export class Dictionary {
     const dialogRef = this.dialog.open(ConfirmDialog, {
       ariaLabelledBy: 'confirm-delete-title',
       panelClass: 'modal-panel',
-      data: { message: `Delete ${en} word?` },
+      data: { message: `Delete ${en} translation?` },
     });
     dialogRef.closed.subscribe((result) => {
       if (!result) return;

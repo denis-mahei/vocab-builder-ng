@@ -1,7 +1,7 @@
 <div class="table-wrapper">
   <table class="table">
     <caption class="visually-hidden">
-      Recommend table
+      Words table
     </caption>
     <thead>
       <tr>
@@ -21,7 +21,15 @@
             </svg>
           </span>
         </th>
-        <th class="table__th table__th--category" scope="col">Category</th>
+        <th
+          class="table__th table__th--category table__th--category table__th--mobile-hidden"
+          scope="col"
+        >
+          Category
+        </th>
+        @if (progress()) {
+          <th class="table__th table__th--progress" scope="col">Progress</th>
+        }
         <th class="table__th" scope="col">
           <span class="visually-hidden">actions</span>
         </th>
@@ -30,22 +38,31 @@
     <tbody>
       @for (word of words(); track word._id) {
         <tr>
-          <td>
-            {{ word.en }}
-          </td>
-          <td>
-            {{ word.ua }}
-          </td>
-          <td>
+          <td lang="en">{{ word.en }}</td>
+          <td lang="uk">{{ word.ua }}</td>
+          <td
+            class="table__th--category table__th--category table__th--mobile-hidden"
+          >
             {{ word.category | titlecase }}
           </td>
-          <td>
-            <button type="button" class="text-btn">
-              <svg width="20" height="20" aria-hidden="true" class="text-btn__icon">
-                  <use href="/icons/sprite.svg#arrow"></use>
-              </svg>
-            </button>
+          @if (progress()) {
+            <td>
+              <ng-container
+                [ngTemplateOutlet]="progress()"
+                [ngTemplateOutletContext]="{ $implicit: word }"
+              />
+            </td>
+          }
+          <td class="table__actions">
+            <ng-container
+              [ngTemplateOutlet]="actions()"
+              [ngTemplateOutletContext]="{ $implicit: word }"
+            />
           </td>
+        </tr>
+      } @empty {
+        <tr>
+          <td colspan="5">No words yet!</td>
         </tr>
       }
     </tbody>

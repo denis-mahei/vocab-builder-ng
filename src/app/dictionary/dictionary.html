@@ -23,9 +23,58 @@
   } @else {
     <app-words-table
       [words]="words()"
-      (editWord)="onWordEdit($event)"
-      (deleteWord)="onWordDelete($event)"
+      [actions]="wordActions"
+      [progress]="wordProgress"
     />
+    <ng-template #wordProgress let-word>
+      {{ word.progress }}%
+    </ng-template>
+    <ng-template #wordActions let-word>
+      <button
+        type="button"
+        class="table__btn"
+        [cdkMenuTriggerFor]="popup"
+        aria-label="Actions for {{ word.en }}"
+      >
+        ...
+      </button>
+      <ng-template #popup>
+        <div class="popup-menu" cdkMenu>
+          <button
+            type="button"
+            (click)="onWordEdit(word)"
+            class="popup-menu__button"
+            cdkMenuItem
+          >
+            <svg
+              width="16"
+              height="16"
+              aria-hidden="true"
+              class="popup-menu__icon"
+            >
+              <use href="/icons/sprite.svg#edit"></use>
+            </svg>
+            Edit
+          </button>
+          <button
+            type="button"
+            class="popup-menu__button"
+            (click)="onWordDelete({ _id: word._id, en: word.en })"
+            cdkMenuItem
+          >
+            <svg
+              width="16"
+              height="16"
+              class="popup-menu__icon"
+              aria-hidden="true"
+            >
+              <use href="/icons/sprite.svg#trash"></use>
+            </svg>
+            Delete
+          </button>
+        </div>
+      </ng-template>
+    </ng-template>
     <app-pagination
       [currPage]="pageNumber()"
       [totalPages]="totalPages()"
