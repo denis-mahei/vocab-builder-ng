@@ -10,13 +10,13 @@
   } @else if (error()) {
     <p>{{ error() }}</p>
   } @else {
-    <app-words-table [words]="words()" [actions]="wordActions" />
+    <app-words-table [words]="words()" [actions]="wordActions" [hideCategoryMobile]="false"/>
     <ng-template #wordActions let-word>
-      <button type="button" class="text-btn">
+      <button type="button" class="text-btn recommend__add-word">
+        <span class="recommend__btn-title">Add to dictionary</span>
         <svg width="20" height="20" aria-hidden="true" class="text-btn__icon">
           <use href="/icons/sprite.svg#arrow"></use>
         </svg>
-        <span>add to dictionary {{ word.en }}</span>
       </button>
     </ng-template>
   }

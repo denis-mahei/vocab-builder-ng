@@ -22,7 +22,8 @@
           </span>
         </th>
         <th
-          class="table__th table__th--category table__th--category table__th--mobile-hidden"
+          class="table__th table__th--category"
+          [class.table__th--mobile-hidden]="hideCategoryMobile()"
           scope="col"
         >
           Category
@@ -41,7 +42,8 @@
           <td lang="en">{{ word.en }}</td>
           <td lang="uk">{{ word.ua }}</td>
           <td
-            class="table__th--category table__th--category table__th--mobile-hidden"
+            class="table__th--category"
+            [class.table__th--mobile-hidden]="hideCategoryMobile()"
           >
             {{ word.category | titlecase }}
           </td>

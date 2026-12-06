@@ -1,4 +1,4 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, inject, input, signal } from '@angular/core';
 import { Statistics } from '../words/statistics';
 import { Dashboard } from '../shared/dashboard/dashboard';
 import { Categories } from '../words/categories';
