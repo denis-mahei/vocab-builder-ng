@@ -6,7 +6,7 @@
   aria-label="First page"
 >
   <svg width="16" height="16" aria-hidden="true">
-      <use href="/icons/sprite.svg#start"></use>
+    <use href="/icons/sprite.svg#start"></use>
   </svg>
 </button>
 <button
@@ -30,6 +30,13 @@
     [class.pagination-btn__page--active]="currPage() === page"
   >
     {{ page }}
+  </button>
+}
+@if (end() < totalPages()) {
+  <button type="button"
+          (click)="pageChange.emit(totalPages())"
+          class="pagination-btn pagination-btn__page">
+    {{ totalPages() }}
   </button>
 }
 <button
