@@ -22,7 +22,7 @@
       border: none;
       color: var(--color-white);
     }
-    &:hover:not(.disabled) {
+    &:hover:not(:disabled) {
       background-color: var(--color-accent-hover);
       color: var(--color-white);
     }

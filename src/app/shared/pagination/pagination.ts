@@ -14,7 +14,7 @@ export class Pagination {
   protected readonly end = computed(() =>
     Math.min(this.currPage() + 1, this.totalPages()),
   );
-  readonly pages = computed(() =>
+  protected readonly pages = computed(() =>
     Array.from(
       { length: this.end() - this.start() + 1 },
       (_, i) => this.start() + i,
