@@ -9,7 +9,7 @@ import { Component, computed, input, output } from '@angular/core';
 export class Pagination {
   readonly pageChange = output<number>();
   readonly currPage = input.required<number>();
-  protected readonly totalPages = input.required<number>();
+  readonly totalPages = input.required<number>();
   protected readonly start = computed(() => Math.max(this.currPage() - 1, 1));
   protected readonly end = computed(() =>
     Math.min(this.currPage() + 1, this.totalPages()),
