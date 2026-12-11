@@ -1,4 +1,4 @@
-@use "breakpoints" as *;
+@use 'breakpoints' as *;
 
 .filters {
   display: flex;
@@ -11,13 +11,22 @@
     align-items: center;
   }
 
-  &__search-wrapper{
+  &__search-wrapper {
     position: relative;
+    &:hover .filters__icon {
+      color: var(--color-accent-hover);
+    }
   }
 
   &__input {
     padding: 12px 52px 12px 24px;
     height: 48px;
+    font-weight: 500;
+
+    &::placeholder {
+      color: var(--color-text);
+    }
+
     @include tablet {
       width: 274px;
     }
@@ -33,7 +42,6 @@
     right: 24px;
     translate: 0 -50%;
     pointer-events: none;
+    transition: color 0.2s ease;
   }
 }
-
-

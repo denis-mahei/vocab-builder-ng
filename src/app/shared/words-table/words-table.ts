@@ -1,15 +1,16 @@
-import { Component, input, output } from '@angular/core';
+import { Component, input, signal, TemplateRef } from '@angular/core';
 import { Word } from '../../models';
-import { CdkMenu, CdkMenuItem, CdkMenuTrigger } from '@angular/cdk/menu';
+import { NgTemplateOutlet, TitleCasePipe } from '@angular/common';
 
 @Component({
-  imports: [CdkMenuTrigger, CdkMenu, CdkMenuItem],
+  imports: [NgTemplateOutlet, TitleCasePipe],
   selector: 'app-words-table',
   styleUrl: './words-table.scss',
   templateUrl: './words-table.html',
 })
 export class WordsTable {
   readonly words = input.required<Word[]>();
-  readonly editWord = output<Word>();
-  readonly deleteWord = output<Pick<Word, '_id' | 'en'>>();
+  readonly actions = input<TemplateRef<{ $implicit: Word }>>();
+  readonly progress = input<TemplateRef<{ $implicit: Word }>>();
+  readonly hideCategoryMobile = input<boolean>(true);
 }

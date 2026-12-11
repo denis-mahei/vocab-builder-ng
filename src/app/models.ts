@@ -3,6 +3,7 @@ export interface User {
   name: string;
   email: string;
 }
+
 export interface SignUpRequest {
   name: string;
   email: string;
@@ -33,12 +34,15 @@ export interface WordRequest {
 
 export interface Word extends WordRequest {
   _id: string;
+}
+
+export interface WordOwn extends Word {
   owner: string;
   progress: number;
 }
 
-export interface WordsResponse {
-  results: Word[];
+export interface WordsResponse<T> {
+  results: T[];
   totalPages: number;
   page: number;
   perPage: number;
@@ -50,9 +54,14 @@ export type WordsParams = {
   category?: string;
   isIrregular?: boolean;
   limit: number;
+};
+
+export interface WordsFilters {
+  term?: string;
+  category?: string;
+  isIrregular?: boolean;
 }
 
-export interface WordStatisticsResponse  {
+export interface WordStatisticsResponse {
   totalCount: number;
 }
-

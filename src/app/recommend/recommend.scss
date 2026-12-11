@@ -1,0 +1,26 @@
+@use 'breakpoints' as *;
+
+.recommend {
+  &__add-word {
+    cursor: pointer;
+    display: inline-flex;
+    @include tablet {
+      flex-direction: column;
+      align-items: start;
+    }
+    @include desktop {
+      flex-direction: row;
+      align-items: center;
+    }
+  }
+  &__btn-title {
+    display: none;
+    @include tablet {
+      font-size: 14px;
+      display: inline-block;
+    }
+    @include desktop {
+      font-size: 16px;
+    }
+  }
+}

@@ -1,15 +1,4 @@
 <button
-  type="button"
-  (click)="pageChange.emit(1)"
-  [disabled]="currPage() <= 3"
-  class="pagination-btn pagination-btn__page"
-  aria-label="First page"
->
-  <svg width="16" height="16" aria-hidden="true">
-      <use href="/icons/sprite.svg#start"></use>
-  </svg>
-</button>
-<button
   aria-label="Previous page"
   type="button"
   (click)="pageChange.emit(currPage() - 1)"
@@ -20,6 +9,20 @@
     <use href="/icons/sprite.svg#prev"></use>
   </svg>
 </button>
+@if (start() > 1) {
+  <button
+    type="button"
+    class="pagination-btn pagination-btn__page"
+    (click)="pageChange.emit(1)"
+  >
+    1
+  </button>
+}
+@if (start() > 2) {
+  <span class="pagination-btn pagination-btn--dots" aria-hidden="true"
+    >...</span
+  >
+}
 @for (page of pages(); track page) {
   <button
     class="pagination-btn pagination-btn__page"
@@ -32,6 +35,21 @@
     {{ page }}
   </button>
 }
+
+@if (end() < totalPages() - 1) {
+  <span class="pagination-btn pagination-btn--dots" aria-hidden="true"
+    >...</span
+  >
+}
+@if (end() < totalPages()) {
+  <button
+    type="button"
+    (click)="pageChange.emit(totalPages())"
+    class="pagination-btn pagination-btn__page"
+  >
+    {{ totalPages() }}
+  </button>
+}
 <button
   aria-label="Next page"
   type="button"
@@ -41,16 +59,5 @@
 >
   <svg width="16" height="16" aria-hidden="true">
     <use href="/icons/sprite.svg#next"></use>
-  </svg>
-</button>
-<button
-  aria-label="Last page"
-  type="button"
-  (click)="pageChange.emit(totalPages())"
-  [disabled]="currPage() >= totalPages()"
-  class="pagination-btn pagination-btn__page"
->
-  <svg width="16" height="16" aria-hidden="true">
-    <use href="/icons/sprite.svg#end"></use>
   </svg>
 </button>

@@ -1,6 +1,6 @@
 @use 'breakpoints' as *;
 
-.wrapper {
+.table-wrapper {
   margin-bottom: 32px;
   @include tablet {
     background-color: var(--color-white);
@@ -50,11 +50,16 @@
         width: 22.8%;
       }
     }
-
-    &--category {
+    &--mobile-hidden {
       display: none;
       @include tablet {
         display: table-cell;
+      }
+    }
+
+    &--category {
+      width: 27.7%;
+      @include tablet {
         width: 22.6%;
       }
       @include desktop {
@@ -102,7 +107,7 @@
     cursor: pointer;
     padding: 2px 4px;
     color: var(--color-text-muted);
-    transition: color .2s ease;
+    transition: color 0.2s ease;
     &:hover {
       color: var(--color-text);
     }
@@ -151,26 +156,3 @@ td {
   }
 }
 
-.popup-menu {
-  background-color: var(--color-white);
-  padding: 12px 24px;
-  box-shadow: var(--shadow);
-  display: flex;
-  flex-direction: column;
-  align-items: start;
-  gap: 8px;
-  border-radius: 15px;
-  &__button {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    cursor: pointer;
-    transition: color .2s ease;
-  }
-  &__button:hover &__icon {
-    color: var(--color-accent);
-  }
-  &__icon {
-    color: color-mix(in srgb, var(--color-text) 50%, transparent);
-  }
-}

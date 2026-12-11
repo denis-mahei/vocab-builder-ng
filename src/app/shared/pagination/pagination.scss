@@ -22,7 +22,7 @@
       border: none;
       color: var(--color-white);
     }
-    &:hover {
+    &:hover:not(:disabled) {
       background-color: var(--color-accent-hover);
       color: var(--color-white);
     }
@@ -30,6 +30,15 @@
       outline: 3px solid var(--color-focus-ring);
       outline-offset: 2px;
     }
+  }
+  &--dots{
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    cursor: default;
   }
   &:disabled {
     cursor: default;

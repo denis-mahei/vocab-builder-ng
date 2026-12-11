@@ -1,6 +1,6 @@
 import { Component, inject, signal } from '@angular/core';
-import { Words } from './words';
-import { Word, WordsParams } from '../models';
+import { Words } from '../words/words';
+import { WordOwn, WordsParams } from '../models';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import {
   catchError,
@@ -16,16 +16,29 @@ import {
   tap,
 } from 'rxjs';
 import { WordsTable } from '../shared/words-table/words-table';
-import { FormControl, FormGroup } from '@angular/forms';
 import { Dashboard } from '../shared/dashboard/dashboard';
 import { Dialog } from '@angular/cdk/dialog';
 import { AddWordModal } from './add-word-modal/add-word-modal';
 import { Pagination } from '../shared/pagination/pagination';
 import { EditWordModal } from './edit-word-modal/edit-word-modal';
 import { ConfirmDialog } from '../shared/confirm-dialog/confirm-dialog';
+import { wordsParams } from '../words/words-params';
+import { Statistics } from '../words/statistics';
+import { wordsFiltersForm } from '../words/words-filters-form';
+import { Categories } from '../words/categories';
+import { CdkMenu, CdkMenuItem, CdkMenuTrigger } from '@angular/cdk/menu';
 
 @Component({
-  imports: [WordsTable, Dashboard, Pagination],
+  imports: [
+    WordsTable,
+    Dashboard,
+    Pagination,
+    CdkMenu,
+    CdkMenuItem,
+    CdkMenuTrigger,
+    CdkMenu,
+    CdkMenuItem,
+  ],
   selector: 'app-dictionary',
   styleUrl: './dictionary.scss',
   templateUrl: './dictionary.html',
@@ -33,43 +46,38 @@ import { ConfirmDialog } from '../shared/confirm-dialog/confirm-dialog';
 export class Dictionary {
   private readonly reload$ = new Subject<void>();
   private readonly wordsService = inject(Words);
+  protected readonly statisticsService = inject(Statistics);
+  protected readonly categoriesService = inject(Categories);
+  protected readonly searchWords = wordsFiltersForm();
   private readonly dialog = inject(Dialog);
-  readonly words = signal<Word[]>([]);
-  readonly categories = signal<string[]>([]);
-  readonly toStudy = signal<number | null>(null);
+  readonly words = signal<WordOwn[]>([]);
   readonly totalPages = signal<number>(1);
   readonly pageNumber = signal<number>(1);
 
   isLoading = signal(true);
   error = signal<string | null>(null);
 
-  readonly searchWords = new FormGroup({
-    term: new FormControl('', { nonNullable: true }),
-    category: new FormControl('', { nonNullable: true }),
-    isIrregular: new FormControl(false, { nonNullable: true }),
-  });
-
   onPageChange(page: number) {
     this.pageNumber.set(page);
     this.reload$.next();
   }
-  onWordDelete({ _id, en }: Pick<Word, '_id' | 'en'>) {
+  onWordDelete({ _id, en }: Pick<WordOwn, '_id' | 'en'>) {
     const dialogRef = this.dialog.open(ConfirmDialog, {
       ariaLabelledBy: 'confirm-delete-title',
       panelClass: 'modal-panel',
-      data: { message: `Delete ${en} word?` },
+      data: { message: `Delete ${en} translation?` },
     });
     dialogRef.closed.subscribe((result) => {
       if (!result) return;
       this.wordsService.delete(_id).subscribe({
         next: () => {
-          this.loadStatistics();
+          this.statisticsService.refresh();
           this.reload$.next();
         },
       });
     });
   }
-  onWordEdit(word: Word) {
+  onWordEdit(word: WordOwn) {
     const dialogRef = this.dialog.open(EditWordModal, {
       ariaLabelledBy: 'edit-word-dialog-title',
       panelClass: 'modal-panel',
@@ -80,51 +88,24 @@ export class Dictionary {
       this.reload$.next();
     });
   }
-  loadStatistics() {
-    this.wordsService.fetchStatistics().subscribe({
-      next: (total) => this.toStudy.set(total.totalCount),
-    });
-  }
 
   addWordDialog(): void {
     const dialogRef = this.dialog.open(AddWordModal, {
       panelClass: 'modal-panel',
       ariaLabelledBy: 'add-word-dialog-title',
       data: {
-        categories: this.categories(),
+        categories: this.categoriesService.categories(),
       },
     });
     dialogRef.closed.subscribe((result) => {
       if (!result) return;
-      this.loadStatistics();
+      this.statisticsService.refresh();
       this.reload$.next();
     });
   }
 
-  private buildParams(params: {
-    term?: string;
-    category?: string;
-    isIrregular?: boolean;
-  }): WordsParams {
-    const query = params.term?.trim();
-    return {
-      page: this.pageNumber(),
-      limit: 7,
-      ...(query ? { keyword: query } : {}),
-      ...(params.category ? { category: params.category } : {}),
-      ...(params.category === 'verb'
-        ? { isIrregular: params.isIrregular }
-        : {}),
-    };
-  }
-
   constructor() {
-    this.loadStatistics();
-
-    this.wordsService.fetchCategories().subscribe({
-      next: (category) => this.categories.set(category),
-      error: () => this.error.set('Oops, something went wrong'),
-    });
+    this.statisticsService.refresh();
 
     const filters$ = this.searchWords.valueChanges.pipe(
       debounceTime(200),
@@ -145,7 +126,7 @@ export class Dictionary {
     merge(filters$, refreshed$)
       .pipe(
         startWith(this.searchWords.getRawValue()),
-        map((filters): WordsParams => this.buildParams(filters)),
+        map((filters): WordsParams => wordsParams(filters, this.pageNumber())),
         tap(() => this.error.set(null)),
         switchMap((params) =>
           this.wordsService.fetchOwnWords(params).pipe(

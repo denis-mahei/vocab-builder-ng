@@ -1,1 +1,36 @@
-<p>recommend works!</p>
+<div class="container">
+  <app-dashboard
+    [toStudy]="statisticsService.toStudy()"
+    [categories]="categoriesService.categories()"
+    [form]="searchWords"
+    class="dashboard"
+  />
+  @if (isLoading()) {
+    <p>Loading...</p>
+  } @else if (error()) {
+    <p>{{ error() }}</p>
+  } @else {
+    <app-words-table
+      [words]="words()"
+      [actions]="wordActions"
+      [hideCategoryMobile]="false"
+    />
+    <ng-template #wordActions let-word>
+      <button
+        type="button"
+        class="text-btn recommend__add-word"
+        (click)="addWord(word._id)"
+      >
+        <span class="recommend__btn-title">Add to dictionary</span>
+        <svg width="20" height="20" aria-hidden="true" class="text-btn__icon">
+          <use href="/icons/sprite.svg#arrow"></use>
+        </svg>
+      </button>
+    </ng-template>
+  <app-pagination
+    (pageChange)="onPageChange($event)"
+    [currPage]="pageNumber()"
+    [totalPages]="totalPages()"
+  />
+  }
+</div>

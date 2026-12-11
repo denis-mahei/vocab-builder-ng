@@ -8,8 +8,8 @@ import {
 } from '@angular/forms';
 import { CategoryPicker } from '../../shared/category-picker/category-picker';
 import { WordFields } from '../../shared/word-fields/word-fields';
-import { Words } from '../words';
-import { Word, WordRequest } from '../../models';
+import { Words } from '../../words/words';
+import { WordOwn, WordRequest } from '../../models';
 import { HttpErrorResponse } from '@angular/common/http';
 import { finalize } from 'rxjs';
 import { ModalLayout } from '../../shared/modal-layout/modal-layout';
@@ -22,7 +22,7 @@ import { ModalLayout } from '../../shared/modal-layout/modal-layout';
 })
 export class AddWordModal {
   private readonly wordService = inject(Words);
-  readonly dialogRef = inject<DialogRef<Word>>(DialogRef);
+  readonly dialogRef = inject<DialogRef<WordOwn>>(DialogRef);
   readonly data = inject(DIALOG_DATA);
   readonly error = signal<string | null>(null);
   readonly isPending = signal<boolean>(false);

@@ -7,10 +7,17 @@ import { Component, computed, input, output } from '@angular/core';
   templateUrl: './pagination.html',
 })
 export class Pagination {
+  readonly pageChange = output<number>();
   readonly currPage = input.required<number>();
   readonly totalPages = input.required<number>();
-  readonly pageChange = output<number>();
-  readonly pages = computed(() =>
-    Array.from({ length: this.totalPages() }, (_, i) => i + 1),
+  protected readonly start = computed(() => Math.max(this.currPage() - 1, 1));
+  protected readonly end = computed(() =>
+    Math.min(this.currPage() + 1, this.totalPages()),
+  );
+  protected readonly pages = computed(() =>
+    Array.from(
+      { length: this.end() - this.start() + 1 },
+      (_, i) => this.start() + i,
+    ),
   );
 }
