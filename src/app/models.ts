@@ -65,3 +65,18 @@ export interface WordsFilters {
 export interface WordStatisticsResponse {
   totalCount: number;
 }
+
+export type Task =
+  | {
+      _id: string;
+      en: string;
+      task: 'ua';
+    }
+  | {
+      _id: string;
+      ua: string;
+      task: 'en';
+    };
+export interface TaskResponse {
+  tasks: Task[];
+}

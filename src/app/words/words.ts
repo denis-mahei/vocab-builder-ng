@@ -2,6 +2,8 @@ import { inject, Service } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { environment } from '../../environments/environment';
 import {
+  Task,
+  TaskResponse,
   Word,
   WordOwn,
   WordRequest,
@@ -9,7 +11,7 @@ import {
   WordsResponse,
   WordStatisticsResponse,
 } from '../models';
-import { Observable } from 'rxjs';
+import { map, Observable } from 'rxjs';
 
 @Service()
 export class Words {
@@ -41,6 +43,12 @@ export class Words {
     return this.http.get<WordStatisticsResponse>(
       environment.apiUrl + '/words/statistics',
     );
+  }
+
+  fetchTasks(): Observable<Task[]> {
+    return this.http
+      .get<TaskResponse>(environment.apiUrl + '/words/tasks')
+      .pipe(map(({ tasks }) => tasks));
   }
 
   createWord(word: WordRequest): Observable<WordOwn> {

@@ -1,1 +1,14 @@
-<p>training works!</p>
+<p>training works:</p>
+@let task = currTask();
+
+@if (tasks().length) {
+  @if (task.task === 'en') {
+    <p>{{ task.ua }}</p>
+  } @else {
+    <p>{{ task.en }}</p>
+  }
+}
+
+@if (currIdx() < tasks().length - 1) {
+  <button type="button" (click)="nextTask()">Next</button>
+}
