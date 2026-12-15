@@ -1,14 +1,64 @@
-<p>training works:</p>
-@let task = currTask();
+<div class="container">
+  @if (currTask(); as task) {
+    <div class="training">
+      <div class="training-card training-card--answer">
+        <label [for]="`${labelId}`" class="visually-hidden"> Translate </label>
+        <input
+          type="text"
+          [id]="`${labelId}`"
+          placeholder="Enter the translation"
+          class="training-card__input"
+        />
 
-@if (tasks().length) {
-  @if (task.task === 'en') {
-    <p>{{ task.ua }}</p>
-  } @else {
-    <p>{{ task.en }}</p>
+        @if (currIdx() < tasks().length - 1) {
+          <button
+            type="button"
+            (click)="nextTask()"
+            class="training-card__next"
+          >
+            Next
+            <svg
+              width="20"
+              height="20"
+              aria-hidden="true"
+              class="training-card__next-icon"
+            >
+              <use href="/icons/sprite.svg#arrow"></use>
+            </svg>
+          </button>
+        }
+        <div class="training-card__lang">
+          <svg class="training-card__flag" aria-hidden="true">
+            <use [attr.href]="`/icons/sprite.svg#flag-${task.task}`"></use>
+          </svg>
+          <span class="training-card__lang-name">
+            @if (task.task === 'en') {
+              English
+            } @else {
+              Ukrainian
+            }
+          </span>
+        </div>
+      </div>
+      <div class="training-card training-card--word">
+        @if (task.task === 'en') {
+          <p class="training-card__word">{{ task.ua | titlecase }}</p>
+          <div class="training-card__lang">
+            <svg class="training-card__flag" aria-hidden="true">
+              <use href="/icons/sprite.svg#flag-ua"></use>
+            </svg>
+            <span class="training-card__lang-name">Ukrainian</span>
+          </div>
+        } @else {
+          <p class="training-card__word">{{ task.en | titlecase }}</p>
+          <div class="training-card__lang">
+            <svg aria-hidden="true" class="training-card__flag">
+              <use href="/icons/sprite.svg#flag-en"></use>
+            </svg>
+            <span class="training-card__lang-name">English</span>
+          </div>
+        }
+      </div>
+    </div>
   }
-}
-
-@if (currIdx() < tasks().length - 1) {
-  <button type="button" (click)="nextTask()">Next</button>
-}
+</div>
