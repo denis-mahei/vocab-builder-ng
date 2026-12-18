@@ -1,0 +1,22 @@
+:host {
+  display: grid;
+  place-items: center;
+}
+
+svg {
+  width: 100%;
+  height: 100%;
+}
+
+svg,
+.progress-number {
+  grid-area: 1 / 1;
+}
+
+.track {
+  stroke: var(--track, var(--color-white));
+}
+
+.bar {
+  stroke: var(--bar, var(--color-accent));
+}

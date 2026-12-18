@@ -6,7 +6,30 @@
     padding: 10px;
     font-size: 24px;
   }
-
+  &__progress-cell {
+      display: flex;
+    justify-content: center;
+    @include tablet {
+      align-items: center;
+      justify-content: space-between;
+      width: 80px;
+    }
+    @include desktop {
+      width: 88px;
+    }
+  }
+  &__progress-count {
+    display: none;
+    @include tablet {
+      display: inline-block;
+    }
+  }
+  &__progress {
+    width: 24px;
+    height: 24px;
+    --bar: var(--color-progress);
+    --track: var(--color-progress-track);
+  }
   &--error {
     color: var(--color-error);
   }

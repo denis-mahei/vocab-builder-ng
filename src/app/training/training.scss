@@ -1,13 +1,24 @@
 @use 'breakpoints' as *;
 
 :host {
-  margin-top: 76px;
+  margin-top: 24px;
   display: block;
 }
 
 .training {
   display: flex;
   flex-direction: column;
+  &__progress {
+    width: 44px;
+    height: 44px;
+    margin-left: auto;
+    margin-bottom: 8px;
+    @include tablet {
+      margin-bottom: 16px;
+      width: 58px;
+      height: 58px;
+    }
+  }
   @include tablet {
     padding: 18px;
     border-radius: 15px;
@@ -65,6 +76,7 @@
     border: none;
     grid-area: input;
     align-self: start;
+    background-color: transparent;
     &:focus-visible {
       outline: 3px solid var(--color-focus-ring);
       outline-offset: 2px;

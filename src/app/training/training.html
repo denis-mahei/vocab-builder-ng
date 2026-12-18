@@ -1,4 +1,9 @@
 <div class="container">
+  @if (tasks().length) {
+    <app-progress-bar [progress]="percentage()" class="training__progress">
+      <p>{{ tasks().length }}</p>
+    </app-progress-bar>
+  }
   @if (currTask(); as task) {
     <div class="training">
       <div class="training-card training-card--answer">

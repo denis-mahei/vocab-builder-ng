@@ -27,7 +27,14 @@
       [progress]="wordProgress"
     />
     <ng-template #wordProgress let-word>
-      {{ word.progress }}%
+      <div class="dictionary__progress-cell">
+        <span class="dictionary__progress-count">{{ word.progress }}%</span>
+        <app-progress-bar
+          [progress]="word.progress"
+          [weight]="14"
+          class="dictionary__progress"
+        />
+      </div>
     </ng-template>
     <ng-template #wordActions let-word>
       <button

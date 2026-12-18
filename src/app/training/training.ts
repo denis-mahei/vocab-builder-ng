@@ -3,9 +3,10 @@ import { Task } from '../models';
 import { Words } from '../words/words';
 import { _IdGenerator } from '@angular/cdk/a11y';
 import { TitleCasePipe } from '@angular/common';
+import { ProgressBar } from '../shared/progress-bar/progress-bar';
 
 @Component({
-  imports: [TitleCasePipe],
+  imports: [TitleCasePipe, ProgressBar],
   selector: 'app-training',
   styleUrl: './training.scss',
   templateUrl: './training.html',
@@ -16,6 +17,9 @@ export class Training {
   protected readonly tasks = signal<Task[]>([]);
   protected readonly currIdx = signal(0);
   protected readonly currTask = computed(() => this.tasks()[this.currIdx()]);
+  protected readonly percentage = computed(
+    () => ((this.tasks().length - this.currIdx()) / this.tasks().length) * 100,
+  );
 
   constructor() {
     this.wordsService.fetchTasks().subscribe({

@@ -1,4 +1,4 @@
-import { Component, input, signal, TemplateRef } from '@angular/core';
+import { Component, input, TemplateRef } from '@angular/core';
 import { Word } from '../../models';
 import { NgTemplateOutlet, TitleCasePipe } from '@angular/common';
 

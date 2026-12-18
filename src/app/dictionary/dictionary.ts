@@ -27,6 +27,7 @@ import { Statistics } from '../words/statistics';
 import { wordsFiltersForm } from '../words/words-filters-form';
 import { Categories } from '../words/categories';
 import { CdkMenu, CdkMenuItem, CdkMenuTrigger } from '@angular/cdk/menu';
+import { ProgressBar } from '../shared/progress-bar/progress-bar';
 
 @Component({
   imports: [
@@ -38,6 +39,7 @@ import { CdkMenu, CdkMenuItem, CdkMenuTrigger } from '@angular/cdk/menu';
     CdkMenuTrigger,
     CdkMenu,
     CdkMenuItem,
+    ProgressBar,
   ],
   selector: 'app-dictionary',
   styleUrl: './dictionary.scss',
