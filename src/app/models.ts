@@ -80,3 +80,14 @@ export type Task =
 export interface TaskResponse {
   tasks: Task[];
 }
+
+export interface Answer {
+  _id: string;
+  en: string;
+  ua: string;
+  task: "ua" | "en";
+}
+
+export interface AnswerResponse extends Answer {
+  isDone: boolean;
+}

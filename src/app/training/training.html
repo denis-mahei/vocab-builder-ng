@@ -13,6 +13,7 @@
           [id]="`${labelId}`"
           placeholder="Enter the translation"
           class="training-card__input"
+          [formControl]="answer"
         />
 
         @if (currIdx() < tasks().length - 1) {
