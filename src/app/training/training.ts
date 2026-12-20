@@ -5,6 +5,7 @@ import { _IdGenerator } from '@angular/cdk/a11y';
 import { TitleCasePipe } from '@angular/common';
 import { ProgressBar } from '../shared/progress-bar/progress-bar';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
+import { finalize } from 'rxjs';
 
 @Component({
   imports: [TitleCasePipe, ProgressBar, ReactiveFormsModule],
@@ -23,6 +24,7 @@ export class Training {
     if (this.tasks().length === 0) return 0;
     return (this.answers().length / this.tasks().length) * 100;
   });
+  protected readonly isPending = signal(false)
   protected readonly answer = new FormControl('', { nonNullable: true });
 
   constructor() {
@@ -54,8 +56,11 @@ export class Training {
   }
 
   protected save() {
+    this.isPending.set(true);
     this.addCurrentAnswer()
-    this.wordsService.sendAnswers(this.answers()).subscribe({
+    this.wordsService.sendAnswers(this.answers()).pipe(
+      finalize(() => this.isPending.set(false)),
+    ).subscribe({
       next: (data) => {
         console.log(data);
       },
