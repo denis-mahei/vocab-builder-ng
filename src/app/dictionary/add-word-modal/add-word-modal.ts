@@ -57,8 +57,7 @@ export class AddWordModal {
     this.isPending.set(true);
     this.wordService
       .createWord(word)
-      .pipe(
-        finalize(() => this.isPending.set(false)))
+      .pipe(finalize(() => this.isPending.set(false)))
       .subscribe({
         next: (created) => this.dialogRef.close(created),
         error: (err) => {
@@ -80,10 +79,12 @@ export class AddWordModal {
       this.form.markAllAsTouched();
       return;
     }
-    const { isIrregular, ...rest } = this.form.getRawValue();
+    const { isIrregular, ua, en, category } = this.form.getRawValue();
     this.addWord({
-      ...rest,
-      ...(rest.category === 'verb' ? { isIrregular } : {}),
+      en: en.trim(),
+      ua: ua.trim(),
+      category,
+      ...(category === 'verb' ? { isIrregular } : {}),
     });
   }
 
