@@ -2,6 +2,8 @@ import { inject, Service } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { environment } from '../../environments/environment';
 import {
+  Answer,
+  AnswerResponse,
   Task,
   TaskResponse,
   Word,
@@ -68,6 +70,12 @@ export class Words {
     return this.http.post<WordOwn>(
       environment.apiUrl + '/words/add/' + id,
       null,
+    );
+  }
+  sendAnswers(body: Answer[]): Observable<AnswerResponse[]> {
+    return this.http.post<AnswerResponse[]>(
+      environment.apiUrl + '/words/answers',
+      body,
     );
   }
 }

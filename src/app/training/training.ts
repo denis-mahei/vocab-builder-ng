@@ -31,7 +31,7 @@ export class Training {
     });
   }
 
-  protected nextTask() {
+  private addCurrentAnswer() {
     const task = this.currTask();
     const translation = this.answer.value.trim();
     const newAnswer =
@@ -51,8 +51,20 @@ export class Training {
     if (translation) {
       this.answers.update((value) => [...value, newAnswer]);
     }
-    this.currIdx.update((value) => value + 1);
+  }
 
+  protected save() {
+    this.addCurrentAnswer()
+    this.wordsService.sendAnswers(this.answers()).subscribe({
+      next: (data) => {
+        console.log(data);
+      },
+    });
+  }
+
+  protected nextTask() {
+    this.addCurrentAnswer();
+    this.currIdx.update((value) => value + 1);
     this.answer.reset();
   }
 }
