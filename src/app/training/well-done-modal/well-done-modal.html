@@ -1,4 +1,54 @@
-<app-modal-layout>
-  <p>well-done-modal works!</p>
-  <p>{{ data | json }}</p>
+<app-modal-layout class="well-done-modal">
+  <h3 class="well-done-modal__title">Well done</h3>
+    <div class="well-done-modal__row">
+      <div class="well-done-modal__col">
+        <p class="well-done-modal__answers">Correct answers:</p>
+        <ul class="well-done-modal__list">
+          @for (c of correct; track c._id + c.task) {
+            <li class="well-done-modal__item">{{ c.en }}</li>
+          }
+        </ul>
+      </div>
+      <div class="well-done-modal__col">
+        <p class="well-done-modal__answers">Mistakes:</p>
+        <ul class="well-done-modal__list">
+          @for (m of mistakes; track m._id + m.task) {
+            <li class="well-done-modal__item">{{ m.en }}</li>
+          }
+        </ul>
+        <picture>
+          <source
+            media="(max-width: 767px)"
+            srcset="
+            /images/training/book.webp,
+            /images/training/book@2x.webp 2x
+          "
+            width="152"
+            height="221"
+          />
+          <source
+            media="(min-width: 768px)"
+            srcset="
+            /images/training/book-tablet.webp,
+            /images/training/book-tablet@2x.webp 2x
+            "
+            width="212"
+            height="179"
+          >
+          <img
+            class="well-done-modal__img"
+            src="/images/training/book.webp"
+            alt=""
+            srcset="
+            /images/training/book.webp,
+            /images/training/book@2x.webp 2x
+          "
+            loading="eager"
+            width="152"
+            height="221"
+          />
+        </picture>
+
+      </div>
+    </div>
 </app-modal-layout>

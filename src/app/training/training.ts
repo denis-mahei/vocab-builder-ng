@@ -69,6 +69,7 @@ export class Training {
       .subscribe({
         next: (data) => {
           const dialogRef = this.dialog.open(WellDoneModal, {
+            panelClass: ['modal-panel', "modal-panel--well-done"],
             data,
           });
           dialogRef.closed.subscribe((result) => {

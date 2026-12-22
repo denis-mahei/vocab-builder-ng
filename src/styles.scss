@@ -19,4 +19,9 @@
     padding-inline: 0;
     width: 628px;
   }
+  &--well-done {
+    @include tablet {
+      width: 528px;
+    }
+  }
 }
