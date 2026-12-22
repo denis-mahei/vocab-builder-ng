@@ -77,9 +77,14 @@
     grid-area: input;
     align-self: start;
     background-color: transparent;
+    transition: outline 0.2s;
+    padding: 2px 8px;
+    outline: 3px solid transparent;
+    outline-offset: 0;
+    border-radius: 15px;
     &:focus-visible {
-      outline: 3px solid var(--color-focus-ring);
-      outline-offset: 2px;
+      outline-color: var(--color-focus-ring);
+      outline-offset: 3px;
     }
   }
   &__lang {
@@ -110,6 +115,10 @@
     gap: 8px;
     grid-area: next;
     color: var(--color-text-muted);
+    &:focus-visible {
+      outline: 3px solid var(--color-focus-ring);
+      outline-offset: 3px;
+    }
   }
   &__next-icon {
     color: var(--color-accent);
