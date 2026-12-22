@@ -6,6 +6,9 @@ import { TitleCasePipe } from '@angular/common';
 import { ProgressBar } from '../shared/progress-bar/progress-bar';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { finalize } from 'rxjs';
+import { Dialog } from '@angular/cdk/dialog';
+import { WellDoneModal } from './well-done-modal/well-done-modal';
+import { Router } from '@angular/router';
 
 @Component({
   imports: [TitleCasePipe, ProgressBar, ReactiveFormsModule],
@@ -15,6 +18,7 @@ import { finalize } from 'rxjs';
 })
 export class Training {
   private readonly wordsService = inject(Words);
+  private readonly router = inject(Router);
   protected readonly labelId = inject(_IdGenerator).getId('word-');
   protected readonly answers = signal<Answer[]>([]);
   protected readonly tasks = signal<Task[]>([]);
@@ -24,7 +28,8 @@ export class Training {
     if (this.tasks().length === 0) return 0;
     return (this.answers().length / this.tasks().length) * 100;
   });
-  protected readonly isPending = signal(false)
+  protected readonly isPending = signal(false);
+  private readonly dialog = inject(Dialog);
   protected readonly answer = new FormControl('', { nonNullable: true });
 
   constructor() {
@@ -57,14 +62,20 @@ export class Training {
 
   protected save() {
     this.isPending.set(true);
-    this.addCurrentAnswer()
-    this.wordsService.sendAnswers(this.answers()).pipe(
-      finalize(() => this.isPending.set(false)),
-    ).subscribe({
-      next: (data) => {
-        console.log(data);
-      },
-    });
+    this.addCurrentAnswer();
+    this.wordsService
+      .sendAnswers(this.answers())
+      .pipe(finalize(() => this.isPending.set(false)))
+      .subscribe({
+        next: (data) => {
+          const dialogRef = this.dialog.open(WellDoneModal, {
+            data,
+          });
+          dialogRef.closed.subscribe((result) => {
+            this.router.navigate(['/dictionary']);
+          });
+        },
+      });
   }
 
   protected nextTask() {
