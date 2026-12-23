@@ -84,4 +84,7 @@ export class Training {
     this.currIdx.update((value) => value + 1);
     this.answer.reset();
   }
+  protected cancel(): void {
+    this.router.navigate(['/dictionary']);
+  }
 }

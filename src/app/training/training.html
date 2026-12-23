@@ -66,17 +66,27 @@
         }
       </div>
     </div>
+
+  <div class="training__buttons">
+    <button
+      type="button"
+      (click)="save()"
+      class="btn btn--primary"
+      [disabled]="isPending() || (!answer.value.trim() && !answers().length)"
+    >
+      @if (isPending()) {
+        Saving...
+      } @else {
+        Save
+      }
+    </button>
+    <button
+      type="button"
+      class="btn btn--secondary training__cancel"
+      (click)="cancel()"
+    >
+      Cancel
+    </button>
+  </div>
   }
-  <button
-    type="button"
-    (click)="save()"
-    class="btn btn--primary"
-    [disabled]="isPending() || (!answer.value.trim() && !answers().length)"
-  >
-    @if (isPending()) {
-      Saving...
-    } @else {
-      Save
-    }
-  </button>
 </div>

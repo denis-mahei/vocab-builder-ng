@@ -8,6 +8,7 @@
 .training {
   display: flex;
   flex-direction: column;
+  margin-bottom: 116px;
   &__progress {
     width: 44px;
     height: 44px;
@@ -19,13 +20,39 @@
       height: 58px;
     }
   }
+  &__buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    @include tablet {
+      width: 416px;
+      flex-direction: row;
+      gap: 10px;
+      align-self: start;
+    }
+  }
+  &__cancel {
+    border-width: 0;
+    color: color-mix(in srgb, var(--color-text) 50%, transparent);
+    @include tablet {
+      border-width: 1px;
+      color: var(--color-accent);
+    }
+    @media (hover: hover) {
+      &:hover {
+        color: var(--color-surface);
+      }
+    }
+  }
   @include tablet {
+    margin-bottom: 40px;
     padding: 18px;
     border-radius: 15px;
     background-color: var(--color-white);
   }
   @include desktop {
     flex-direction: row;
+    margin-bottom: 80px;
   }
 }
 
