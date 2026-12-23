@@ -1,92 +1,159 @@
 <div class="container">
-  @if (tasks().length) {
-    <app-progress-bar [progress]="percentage()" class="training__progress">
-      <p>{{ tasks().length }}</p>
-    </app-progress-bar>
-  }
-  @if (currTask(); as task) {
-    <div class="training">
-      <div class="training-card training-card--answer">
-        <label [for]="`${labelId}`" class="visually-hidden"> Translate </label>
-        <input
-          type="text"
-          [id]="`${labelId}`"
-          placeholder="Enter the translation"
-          class="training-card__input"
-          [formControl]="answer"
-        />
+  @if (isLoading()) {
+    <p style="text-align: center">Loading...</p>
+  } @else {
+    @if (tasks().length) {
+      <app-progress-bar [progress]="percentage()" class="training__progress">
+        <p>{{ tasks().length }}</p>
+      </app-progress-bar>
+    }
+    @if (currTask(); as task) {
+      <div class="training">
+        <div class="training-card training-card--answer">
+          <label [for]="`${labelId}`" class="visually-hidden">
+            Translate
+          </label>
+          <input
+            type="text"
+            [id]="`${labelId}`"
+            placeholder="Enter the translation"
+            class="training-card__input"
+            [formControl]="answer"
+          />
 
-        @if (currIdx() < tasks().length - 1) {
-          <button
-            type="button"
-            (click)="nextTask()"
-            class="training-card__next"
-          >
-            Next
-            <svg
-              width="20"
-              height="20"
-              aria-hidden="true"
-              class="training-card__next-icon"
+          @if (currIdx() < tasks().length - 1) {
+            <button
+              type="button"
+              (click)="nextTask()"
+              class="training-card__next"
             >
-              <use href="/icons/sprite.svg#arrow"></use>
-            </svg>
-          </button>
-        }
-        <div class="training-card__lang">
-          <svg class="training-card__flag" aria-hidden="true">
-            <use [attr.href]="`/icons/sprite.svg#flag-${task.task}`"></use>
-          </svg>
-          <span class="training-card__lang-name">
-            @if (task.task === 'en') {
-              English
-            } @else {
-              Ukrainian
-            }
-          </span>
-        </div>
-      </div>
-      <div class="training-card training-card--word">
-        @if (task.task === 'en') {
-          <p class="training-card__word">{{ task.ua | titlecase }}</p>
+              Next
+              <svg
+                width="20"
+                height="20"
+                aria-hidden="true"
+                class="training-card__next-icon"
+              >
+                <use href="/icons/sprite.svg#arrow"></use>
+              </svg>
+            </button>
+          }
           <div class="training-card__lang">
             <svg class="training-card__flag" aria-hidden="true">
-              <use href="/icons/sprite.svg#flag-ua"></use>
+              <use [attr.href]="`/icons/sprite.svg#flag-${task.task}`"></use>
             </svg>
-            <span class="training-card__lang-name">Ukrainian</span>
+            <span class="training-card__lang-name">
+              @if (task.task === 'en') {
+                English
+              } @else {
+                Ukrainian
+              }
+            </span>
           </div>
-        } @else {
-          <p class="training-card__word">{{ task.en | titlecase }}</p>
-          <div class="training-card__lang">
-            <svg aria-hidden="true" class="training-card__flag">
-              <use href="/icons/sprite.svg#flag-en"></use>
-            </svg>
-            <span class="training-card__lang-name">English</span>
-          </div>
-        }
+        </div>
+        <div class="training-card training-card--word">
+          @if (task.task === 'en') {
+            <p class="training-card__word">{{ task.ua | titlecase }}</p>
+            <div class="training-card__lang">
+              <svg class="training-card__flag" aria-hidden="true">
+                <use href="/icons/sprite.svg#flag-ua"></use>
+              </svg>
+              <span class="training-card__lang-name">Ukrainian</span>
+            </div>
+          } @else {
+            <p class="training-card__word">{{ task.en | titlecase }}</p>
+            <div class="training-card__lang">
+              <svg aria-hidden="true" class="training-card__flag">
+                <use href="/icons/sprite.svg#flag-en"></use>
+              </svg>
+              <span class="training-card__lang-name">English</span>
+            </div>
+          }
+        </div>
       </div>
-    </div>
 
-  <div class="training__buttons">
-    <button
-      type="button"
-      (click)="save()"
-      class="btn btn--primary"
-      [disabled]="isPending() || (!answer.value.trim() && !answers().length)"
-    >
-      @if (isPending()) {
-        Saving...
-      } @else {
-        Save
-      }
-    </button>
-    <button
-      type="button"
-      class="btn btn--secondary training__cancel"
-      (click)="cancel()"
-    >
-      Cancel
-    </button>
-  </div>
+      <div class="training__buttons">
+        <button
+          type="button"
+          (click)="save()"
+          class="btn btn--primary"
+          [disabled]="
+            isPending() || (!answer.value.trim() && !answers().length)
+          "
+        >
+          @if (isPending()) {
+            Saving...
+          } @else {
+            Save
+          }
+        </button>
+        <button
+          type="button"
+          class="btn btn--secondary training__cancel"
+          (click)="cancel()"
+        >
+          Cancel
+        </button>
+      </div>
+    } @else {
+      <div class="training__start-page">
+        <picture class="training__img">
+          <source
+            media="(min-width: 1280px)"
+            srcset="
+              /images/training/report-desktop.webp,
+              /images/training/report-desktop@2x.webp 2x
+            "
+            width="203"
+            height="230"
+          />
+          <source
+            media="(min-width: 768px)"
+            srcset="
+              /images/training/report-tablet.webp,
+              /images/training/report-tablet@2x.webp 2x
+            "
+            width="267"
+            height="283"
+          />
+          <img
+            src="/images/training/report.webp"
+            alt=""
+            srcset="
+              /images/training/report.webp,
+              /images/training/report@2x.webp 2x
+            "
+            loading="eager"
+            width="189"
+            height="203"
+          />
+        </picture>
+        <div class="training__content">
+          <div class="training__text">
+            <h4 class="training__title">You don't have a single word to learn right now.</h4>
+            <p class="training__description">
+              Please create or add a word to start the workout. We want to improve
+              your vocabulary and develop your knowledge, so please share the
+              words you are interested in adding to your study.
+            </p>
+          </div>
+          <div class="training__buttons">
+            <button
+              type="button"
+              class="btn btn--primary"
+            >
+              Add word
+            </button>
+            <button
+              type="button"
+              class="btn btn--secondary training__cancel"
+              (click)="cancel()"
+            >
+              Cancel
+            </button>
+          </div>
+        </div>
+      </div>
+    }
   }
 </div>

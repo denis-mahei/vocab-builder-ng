@@ -44,6 +44,46 @@
       }
     }
   }
+  &__img {
+    align-self: center;
+    margin-bottom: 32px;
+    flex-shrink: 0;
+  }
+  &__start-page {
+    display: flex;
+    flex-direction: column;
+    min-height: calc(100dvh - 112px);
+    @include tablet {
+      max-width: 581px;
+      margin-inline: auto;
+    }
+    @include desktop {
+      align-items: center;
+      flex-direction: row-reverse;
+      max-width: 900px;
+    }
+  }
+  &__title {
+    font-weight: 500;
+    margin-bottom: 16px;
+    @include tablet {
+      font-size: 20px;
+    }
+  }
+  &__description {
+    font-weight: 400;
+    font-size: 14px;
+    @include tablet {
+      font-size: 16px;
+    }
+  }
+  &__text {
+    margin-bottom: 132px;
+    @include tablet {
+      margin-bottom: 64px;
+    }
+  }
+
   @include tablet {
     margin-bottom: 40px;
     padding: 18px;

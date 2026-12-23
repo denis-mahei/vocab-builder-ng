@@ -29,13 +29,18 @@ export class Training {
     return (this.answers().length / this.tasks().length) * 100;
   });
   protected readonly isPending = signal(false);
+  protected readonly isLoading = signal(false);
   private readonly dialog = inject(Dialog);
   protected readonly answer = new FormControl('', { nonNullable: true });
 
   constructor() {
-    this.wordsService.fetchTasks().subscribe({
-      next: (data) => this.tasks.set(data),
-    });
+    this.isLoading.set(true);
+    this.wordsService
+      .fetchTasks()
+      .pipe(finalize(() => this.isLoading.set(false)))
+      .subscribe({
+        next: (data) => this.tasks.set(data),
+      });
   }
 
   private addCurrentAnswer() {
@@ -69,7 +74,7 @@ export class Training {
       .subscribe({
         next: (data) => {
           const dialogRef = this.dialog.open(WellDoneModal, {
-            panelClass: ['modal-panel', "modal-panel--well-done"],
+            panelClass: ['modal-panel', 'modal-panel--well-done'],
             data,
           });
           dialogRef.closed.subscribe((result) => {
