@@ -90,7 +90,7 @@
         <button
           type="button"
           class="btn btn--secondary training__cancel"
-          (click)="cancel()"
+          (click)="toDictionary()"
         >
           Cancel
         </button>
@@ -105,7 +105,7 @@
               /images/training/report-desktop@2x.webp 2x
             "
             width="203"
-            height="230"
+            height="216"
           />
           <source
             media="(min-width: 768px)"
@@ -141,13 +141,14 @@
             <button
               type="button"
               class="btn btn--primary"
+              (click)="navigateToModal()"
             >
               Add word
             </button>
             <button
               type="button"
               class="btn btn--secondary training__cancel"
-              (click)="cancel()"
+              (click)="toDictionary()"
             >
               Cancel
             </button>

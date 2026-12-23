@@ -65,6 +65,10 @@ export class Training {
     }
   }
 
+  protected toDictionary() {
+    this.router.navigate(['/dictionary']);
+  }
+
   protected save() {
     this.isPending.set(true);
     this.addCurrentAnswer();
@@ -77,8 +81,8 @@ export class Training {
             panelClass: ['modal-panel', 'modal-panel--well-done'],
             data,
           });
-          dialogRef.closed.subscribe((result) => {
-            this.router.navigate(['/dictionary']);
+          dialogRef.closed.subscribe(() => {
+            this.toDictionary();
           });
         },
       });
@@ -89,7 +93,10 @@ export class Training {
     this.currIdx.update((value) => value + 1);
     this.answer.reset();
   }
-  protected cancel(): void {
-    this.router.navigate(['/dictionary']);
+
+  protected navigateToModal() {
+    this.router.navigate(['/dictionary'], {
+      queryParams: { open: 'add-word' },
+    });
   }
 }

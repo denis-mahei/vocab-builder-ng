@@ -28,6 +28,7 @@ import { wordsFiltersForm } from '../words/words-filters-form';
 import { Categories } from '../words/categories';
 import { CdkMenu, CdkMenuItem, CdkMenuTrigger } from '@angular/cdk/menu';
 import { ProgressBar } from '../shared/progress-bar/progress-bar';
+import { ActivatedRoute, Router } from '@angular/router';
 
 @Component({
   imports: [
@@ -48,6 +49,8 @@ import { ProgressBar } from '../shared/progress-bar/progress-bar';
 export class Dictionary {
   private readonly reload$ = new Subject<void>();
   private readonly wordsService = inject(Words);
+  private readonly activatedRoute = inject(ActivatedRoute);
+  private readonly router = inject(Router);
   protected readonly statisticsService = inject(Statistics);
   protected readonly categoriesService = inject(Categories);
   protected readonly searchWords = wordsFiltersForm();
@@ -145,5 +148,15 @@ export class Dictionary {
         this.words.set(results);
         this.totalPages.set(totalPages);
       });
+    const addWordOpen = this.activatedRoute.snapshot.queryParamMap.get('open');
+    if (addWordOpen === 'add-word') {
+      this.router.navigate(['/dictionary'], {
+        queryParams: {
+          open: null,
+        },
+        replaceUrl: true,
+      });
+      this.addWordDialog();
+    }
   }
 }
