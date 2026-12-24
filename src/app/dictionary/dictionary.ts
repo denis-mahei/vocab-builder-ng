@@ -29,6 +29,7 @@ import { Categories } from '../words/categories';
 import { CdkMenu, CdkMenuItem, CdkMenuTrigger } from '@angular/cdk/menu';
 import { ProgressBar } from '../shared/progress-bar/progress-bar';
 import { ActivatedRoute, Router } from '@angular/router';
+import { Spinner } from '../shared/spinner/spinner';
 
 @Component({
   imports: [
@@ -41,6 +42,7 @@ import { ActivatedRoute, Router } from '@angular/router';
     CdkMenu,
     CdkMenuItem,
     ProgressBar,
+    Spinner,
   ],
   selector: 'app-dictionary',
   styleUrl: './dictionary.scss',

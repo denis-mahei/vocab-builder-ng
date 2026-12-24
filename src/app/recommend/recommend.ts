@@ -23,9 +23,10 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { WordsTable } from '../shared/words-table/words-table';
 import { HttpErrorResponse } from '@angular/common/http';
 import { Pagination } from '../shared/pagination/pagination';
+import { Spinner } from '../shared/spinner/spinner';
 
 @Component({
-  imports: [Dashboard, WordsTable, Pagination],
+  imports: [Dashboard, WordsTable, Pagination, Spinner],
   selector: 'app-recommend',
   styleUrl: './recommend.scss',
   templateUrl: './recommend.html',
