@@ -9,9 +9,10 @@ import { finalize } from 'rxjs';
 import { Dialog } from '@angular/cdk/dialog';
 import { WellDoneModal } from './well-done-modal/well-done-modal';
 import { Router } from '@angular/router';
+import { Spinner } from '../shared/spinner/spinner';
 
 @Component({
-  imports: [TitleCasePipe, ProgressBar, ReactiveFormsModule],
+  imports: [TitleCasePipe, ProgressBar, ReactiveFormsModule, Spinner],
   selector: 'app-training',
   styleUrl: './training.scss',
   templateUrl: './training.html',

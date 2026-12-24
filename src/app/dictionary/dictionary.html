@@ -13,9 +13,7 @@
     </button>
   </app-dashboard>
   @if (isLoading()) {
-    <p class="dictionary__status dictionary__status--loading" role="status">
-      Loading...
-    </p>
+    <app-spinner/>
   } @else if (error()) {
     <p class="dictionary__status dictionary__status--error" role="alert">
       {{ error() }}
