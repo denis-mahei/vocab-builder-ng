@@ -17,12 +17,14 @@ import { Router, RouterLink } from '@angular/router';
 export class Login {
   protected readonly auth = inject(Auth);
   private readonly router = inject(Router);
-  readonly isPasswordVisible = signal(false)
-
-  readonly loginForm = new FormGroup({
+  protected readonly isPasswordVisible = signal(false);
+  protected readonly loginForm = new FormGroup({
     email: new FormControl('', {
       nonNullable: true,
-      validators: [Validators.required, Validators.email],
+      validators: [
+        Validators.required,
+        Validators.pattern(/^\w+@[a-zA-Z_]+?\.[a-zA-Z]{2,3}$/),
+      ],
     }),
     password: new FormControl('', {
       nonNullable: true,
@@ -33,8 +35,9 @@ export class Login {
     }),
   });
 
-  togglePasswordVisible() {
-    this.isPasswordVisible.update(v => !v)
+
+  protected togglePasswordVisible() {
+    this.isPasswordVisible.update((v) => !v);
   }
 
   get email() {
@@ -49,10 +52,12 @@ export class Login {
   }
 
   get passwordError() {
-    return this.password.invalid && (this.password.dirty || this.password.touched);
+    return (
+      this.password.invalid && (this.password.dirty || this.password.touched)
+    );
   }
 
-  onSubmit() {
+  protected onSubmit() {
     this.auth.signIn(this.loginForm.getRawValue()).subscribe({
       next: () => this.router.navigate(['/dictionary']),
     });
