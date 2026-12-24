@@ -1,13 +1,6 @@
 import { Routes } from '@angular/router';
-import { Login } from './auth/login/login';
-import { Dictionary } from './dictionary/dictionary';
 import { authGuard } from './auth/auth-guard';
 import { guestGuard } from './auth/guest-guard';
-import { Register } from './auth/register/register';
-import { AuthLayout } from './auth/auth-layout/auth-layout';
-import { MainLayout } from './layout/main-layout/main-layout';
-import { Training } from './training/training';
-import { Recommend } from './recommend/recommend';
 
 export const routes: Routes = [
   {
@@ -17,35 +10,46 @@ export const routes: Routes = [
   },
   {
     path: '',
-    component: AuthLayout,
+    loadComponent: () =>
+      import('./auth/auth-layout/auth-layout').then((m) => m.AuthLayout),
     canActivate: [guestGuard],
     children: [
       {
         path: 'register',
-        component: Register,
+        loadComponent: () =>
+          import('./auth/register/register').then((m) => m.Register),
+        title: 'Register',
       },
       {
         path: 'login',
-        component: Login,
+        loadComponent: () => import('./auth/login/login').then((m) => m.Login),
+        title: 'Login',
       },
     ],
   },
   {
     path: '',
-    component: MainLayout,
+    loadComponent: () =>
+      import('./layout/main-layout/main-layout').then((m) => m.MainLayout),
     canActivate: [authGuard],
     children: [
       {
         path: 'dictionary',
-        component: Dictionary,
+        loadComponent: () =>
+          import('./dictionary/dictionary').then((m) => m.Dictionary),
+        title: 'Dictionary',
       },
       {
         path: 'training',
-        component: Training,
+        loadComponent: () =>
+          import('./training/training').then((m) => m.Training),
+        title: 'Training',
       },
       {
         path: 'recommend',
-        component: Recommend,
+        loadComponent: () =>
+          import('./recommend/recommend').then((m) => m.Recommend),
+        title: 'Recommend',
       },
     ],
   },
