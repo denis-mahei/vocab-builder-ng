@@ -10,6 +10,8 @@ import { Dialog } from '@angular/cdk/dialog';
 import { WellDoneModal } from './well-done-modal/well-done-modal';
 import { Router } from '@angular/router';
 import { Spinner } from '../shared/spinner/spinner';
+import { HttpErrorResponse } from '@angular/common/http';
+import { Notifications } from '../shared/toast/notifications';
 
 @Component({
   imports: [TitleCasePipe, ProgressBar, ReactiveFormsModule, Spinner],
@@ -21,6 +23,7 @@ export class Training {
   private readonly wordsService = inject(Words);
   private readonly router = inject(Router);
   protected readonly labelId = inject(_IdGenerator).getId('word-');
+  private readonly notify = inject(Notifications);
   protected readonly answers = signal<Answer[]>([]);
   protected readonly tasks = signal<Task[]>([]);
   protected readonly currIdx = signal(0);
@@ -86,6 +89,7 @@ export class Training {
             this.toDictionary();
           });
         },
+        error: () => this.notify.showError("Couldn\'t save your answers."),
       });
   }
 

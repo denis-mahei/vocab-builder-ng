@@ -45,7 +45,7 @@ export class Recommend {
   protected readonly isLoading = signal(true);
   protected readonly error = signal<string | null>(null);
 
-  addWord(id: string) {
+  protected addWord(id: string) {
     this.wordsService.addToDictionary(id).subscribe({
       next: () => {
         this.statisticsService.refresh();
@@ -62,7 +62,7 @@ export class Recommend {
     });
   }
 
-  onPageChange(page: number) {
+  protected onPageChange(page: number) {
     this.pageNumber.set(page);
     this.reload$.next();
   }

@@ -22,11 +22,11 @@ import { ModalLayout } from '../../shared/modal-layout/modal-layout';
 })
 export class AddWordModal {
   private readonly wordService = inject(Words);
-  readonly dialogRef = inject<DialogRef<WordOwn>>(DialogRef);
-  readonly data = inject(DIALOG_DATA);
-  readonly error = signal<string | null>(null);
-  readonly isPending = signal<boolean>(false);
-  readonly form = new FormGroup({
+  private readonly dialogRef = inject<DialogRef<WordOwn>>(DialogRef);
+  private readonly data = inject(DIALOG_DATA);
+  protected readonly error = signal<string | null>(null);
+  protected readonly isPending = signal<boolean>(false);
+  protected readonly form = new FormGroup({
     category: new FormControl('', {
       nonNullable: true,
       validators: [Validators.required],
@@ -48,11 +48,11 @@ export class AddWordModal {
     }),
   });
 
-  closeModal(): void {
+  protected closeModal(): void {
     this.dialogRef.close();
   }
 
-  addWord(word: WordRequest) {
+  private addWord(word: WordRequest) {
     this.error.set(null);
     this.isPending.set(true);
     this.wordService
@@ -74,7 +74,7 @@ export class AddWordModal {
       });
   }
 
-  onSubmit() {
+  protected onSubmit() {
     if (this.form.invalid) {
       this.form.markAllAsTouched();
       return;
