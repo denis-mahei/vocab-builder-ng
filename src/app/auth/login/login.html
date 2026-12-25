@@ -95,8 +95,14 @@
       }
     </div>
   </div>
-  <button type="submit" class="btn btn--primary" [disabled]="loginForm.invalid">
-    Login
+  <button type="submit"
+          class="btn btn--primary"
+          [disabled]="loginForm.invalid || isPending()">
+    @if (isPending()) {
+      Submitting...
+    } @else {
+      Login
+    }
   </button>
 </form>
 <a routerLink="/register" class="link">Register</a>

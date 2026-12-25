@@ -9,6 +9,7 @@ import {
 } from '@angular/forms';
 import { HttpErrorResponse } from '@angular/common/http';
 import { Notifications } from '../../shared/toast/notifications';
+import { finalize } from 'rxjs';
 
 @Component({
   imports: [ReactiveFormsModule, RouterLink],
@@ -21,6 +22,7 @@ export class Register {
   private readonly router = inject(Router);
   private readonly notify = inject(Notifications);
   protected readonly isPasswordVisible = signal(false);
+  protected readonly isPending = signal<boolean>(false);
   protected readonly registerForm = new FormGroup({
     name: new FormControl('', {
       nonNullable: true,
@@ -73,22 +75,26 @@ export class Register {
   }
 
   protected onSubmit() {
+    this.isPending.set(true);
     this.notify.clearError();
-    this.auth.signUp(this.registerForm.getRawValue()).subscribe({
-      next: () => this.router.navigate(['/dictionary']),
-      error: (error) => {
-        if (error instanceof HttpErrorResponse) {
-          if (error.status === 409) {
-            this.notify.showError(
-              `Email: ${this.registerForm.controls.email.value} already exists`,
-            );
-          } else {
-            this.notify.showError(
-              'Oops. Something went wrong! Please try again later.',
-            );
+    this.auth
+      .signUp(this.registerForm.getRawValue())
+      .pipe(finalize(() => this.isPending.set(false)))
+      .subscribe({
+        next: () => this.router.navigate(['/dictionary']),
+        error: (error) => {
+          if (error instanceof HttpErrorResponse) {
+            if (error.status === 409) {
+              this.notify.showError(
+                `Email: ${this.registerForm.controls.email.value} already exists`,
+              );
+            } else {
+              this.notify.showError(
+                'Oops. Something went wrong! Please try again later.',
+              );
+            }
           }
-        }
-      },
-    });
+        },
+      });
   }
 }

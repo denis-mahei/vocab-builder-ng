@@ -9,6 +9,7 @@ import { Auth } from '../auth';
 import { Router, RouterLink } from '@angular/router';
 import { Notifications } from '../../shared/toast/notifications';
 import { HttpErrorResponse } from '@angular/common/http';
+import { finalize } from 'rxjs';
 
 @Component({
   imports: [ReactiveFormsModule, RouterLink],
@@ -21,6 +22,7 @@ export class Login {
   private readonly router = inject(Router);
   private readonly notify = inject(Notifications);
   protected readonly isPasswordVisible = signal(false);
+  protected readonly isPending = signal<boolean>(false);
   protected readonly loginForm = new FormGroup({
     email: new FormControl('', {
       nonNullable: true,
@@ -60,20 +62,24 @@ export class Login {
   }
 
   protected onSubmit() {
+    this.isPending.set(true);
     this.notify.clearError();
-    this.auth.signIn(this.loginForm.getRawValue()).subscribe({
-      next: () => this.router.navigate(['/dictionary']),
-      error: (error) => {
-        if (error instanceof HttpErrorResponse) {
-          if (error.status === 401) {
-            this.notify.showError('Email or password is incorrect');
-          } else {
-            this.notify.showError(
-              'Oops! Something went wrong. Please try again later!',
-            );
+    this.auth
+      .signIn(this.loginForm.getRawValue())
+      .pipe(finalize(() => this.isPending.set(false)))
+      .subscribe({
+        next: () => this.router.navigate(['/dictionary']),
+        error: (error) => {
+          if (error instanceof HttpErrorResponse) {
+            if (error.status === 401) {
+              this.notify.showError('Email or password is incorrect');
+            } else {
+              this.notify.showError(
+                'Oops! Something went wrong. Please try again later!',
+              );
+            }
           }
-        }
-      },
-    });
+        },
+      });
   }
 }
