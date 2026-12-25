@@ -7,6 +7,8 @@ import {
 } from '@angular/forms';
 import { Auth } from '../auth';
 import { Router, RouterLink } from '@angular/router';
+import { Notifications } from '../../shared/toast/notifications';
+import { HttpErrorResponse } from '@angular/common/http';
 
 @Component({
   imports: [ReactiveFormsModule, RouterLink],
@@ -17,6 +19,7 @@ import { Router, RouterLink } from '@angular/router';
 export class Login {
   protected readonly auth = inject(Auth);
   private readonly router = inject(Router);
+  private readonly notify = inject(Notifications);
   protected readonly isPasswordVisible = signal(false);
   protected readonly loginForm = new FormGroup({
     email: new FormControl('', {
@@ -34,7 +37,6 @@ export class Login {
       ],
     }),
   });
-
 
   protected togglePasswordVisible() {
     this.isPasswordVisible.update((v) => !v);
@@ -58,8 +60,20 @@ export class Login {
   }
 
   protected onSubmit() {
+    this.notify.clearError();
     this.auth.signIn(this.loginForm.getRawValue()).subscribe({
       next: () => this.router.navigate(['/dictionary']),
+      error: (error) => {
+        if (error instanceof HttpErrorResponse) {
+          if (error.status === 401) {
+            this.notify.showError('Email or password is incorrect');
+          } else {
+            this.notify.showError(
+              'Oops! Something went wrong. Please try again later!',
+            );
+          }
+        }
+      },
     });
   }
 }
