@@ -1,3 +1,20 @@
 @if (notify.message()) {
-  <p>{{notify.message()}}</p>
+  <div role="alert" class="toast">
+    <div class="toast__body">
+      <svg width="20" height="20" aria-hidden="true">
+          <use href="/icons/sprite.svg#warn"></use>
+      </svg>
+      <p>{{ notify.message() }}</p>
+    </div>
+    <button
+      type="button"
+      aria-label="Close"
+      (click)="notify.clearError()"
+      class="toast__close-btn"
+    >
+      <svg width="16" height="16" aria-hidden="true">
+        <use href="/icons/sprite.svg#close"></use>
+      </svg>
+    </button>
+  </div>
 }
