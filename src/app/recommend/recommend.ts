@@ -24,6 +24,7 @@ import { WordsTable } from '../shared/words-table/words-table';
 import { HttpErrorResponse } from '@angular/common/http';
 import { Pagination } from '../shared/pagination/pagination';
 import { Spinner } from '../shared/spinner/spinner';
+import { Notifications } from '../shared/toast/notifications';
 
 @Component({
   imports: [Dashboard, WordsTable, Pagination, Spinner],
@@ -36,12 +37,13 @@ export class Recommend {
   protected readonly statisticsService = inject(Statistics);
   protected readonly categoriesService = inject(Categories);
   private readonly wordsService = inject(Words);
+  private readonly notify = inject(Notifications);
   protected readonly searchWords = wordsFiltersForm();
-  readonly words = signal<Word[]>([]);
-  readonly totalPages = signal<number>(1);
-  readonly pageNumber = signal<number>(1);
-  readonly error = signal<string | null>(null);
-  readonly isLoading = signal(true);
+  protected readonly words = signal<Word[]>([]);
+  protected readonly totalPages = signal<number>(1);
+  protected readonly pageNumber = signal<number>(1);
+  protected readonly isLoading = signal(true);
+  protected readonly error = signal<string | null>(null);
 
   addWord(id: string) {
     this.wordsService.addToDictionary(id).subscribe({
@@ -51,7 +53,9 @@ export class Recommend {
       error: (err) => {
         if (err instanceof HttpErrorResponse) {
           if (err.status === 409) {
-            console.log('Such a word exists');
+            this.notify.showError('Such a word exists');
+          } else {
+            this.notify.showError('Oops! Something went wrong.');
           }
         }
       },
@@ -90,7 +94,7 @@ export class Recommend {
         switchMap((params) =>
           this.wordsService.fetchAllWords(params).pipe(
             catchError(() => {
-              this.error.set('Oops, something went wrong');
+              this.error.set('Error while fetching words');
               return EMPTY;
             }),
             finalize(() => this.isLoading.set(false)),
