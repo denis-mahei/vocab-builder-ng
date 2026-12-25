@@ -11,6 +11,7 @@
   color: var(--color-white);
   padding: 8px;
   display: flex;
+  transition: opacity 0.1s ease-out;
   box-shadow: var(--shadow);
 
   &__body {
@@ -23,5 +24,37 @@
   &__close-btn {
     align-self: flex-start;
     padding: 5px;
+  }
+}
+
+.entry {
+  animation: 0.2s ease-out slide-in;
+  @media (prefers-reduced-motion: reduce) {
+    animation-duration: 1ms;
+  }
+}
+.destroy {
+  animation: 0.2s ease-out slide-out;
+}
+
+@keyframes slide-in {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0%);
+    opacity: 1;
+  }
+}
+
+@keyframes slide-out {
+  from {
+    transform: translateX(0%);
+    opacity: 1;
+  }
+  to {
+    transform: translateX(100%);
+    opacity: 0;
   }
 }

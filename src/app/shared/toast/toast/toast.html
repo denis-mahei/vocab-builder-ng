@@ -1,8 +1,8 @@
 @if (notify.message()) {
-  <div role="alert" class="toast">
+  <div role="alert" class="toast" animate.enter="entry" animate.leave="destroy">
     <div class="toast__body">
       <svg width="20" height="20" aria-hidden="true">
-          <use href="/icons/sprite.svg#warn"></use>
+        <use href="/icons/sprite.svg#warn"></use>
       </svg>
       <p>{{ notify.message() }}</p>
     </div>
