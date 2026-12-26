@@ -34,6 +34,7 @@ export class Training {
   });
   protected readonly isPending = signal(false);
   protected readonly isLoading = signal(false);
+  protected readonly error = signal<string | null>(null);
   private readonly dialog = inject(Dialog);
   protected readonly answer = new FormControl('', { nonNullable: true });
 
@@ -44,6 +45,9 @@ export class Training {
       .pipe(finalize(() => this.isLoading.set(false)))
       .subscribe({
         next: (data) => this.tasks.set(data),
+        error: () => {
+          this.error.set("Couldn't load your training");
+        },
       });
   }
 

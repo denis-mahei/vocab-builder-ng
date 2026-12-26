@@ -1,7 +1,10 @@
 <div class="container">
   @if (isLoading()) {
     <app-spinner />
-  } @else {
+  } @else if (error()){
+    <p style="text-align: center; margin: 24px;">{{error()}}</p>
+  }
+  @else {
     @if (tasks().length) {
       <app-progress-bar [progress]="percentage()" class="training__progress">
         <p>{{ tasks().length }}</p>
