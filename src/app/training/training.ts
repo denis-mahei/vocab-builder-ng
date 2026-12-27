@@ -1,17 +1,22 @@
-import { Component, inject, signal, computed } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
 import { Answer, Task } from '../models';
 import { Words } from '../words/words';
 import { _IdGenerator } from '@angular/cdk/a11y';
 import { TitleCasePipe } from '@angular/common';
 import { ProgressBar } from '../shared/progress-bar/progress-bar';
-import { FormControl, ReactiveFormsModule } from '@angular/forms';
+import {
+  FormControl,
+  ReactiveFormsModule,
+  ValidatorFn,
+  Validators,
+} from '@angular/forms';
 import { finalize } from 'rxjs';
 import { Dialog } from '@angular/cdk/dialog';
 import { WellDoneModal } from './well-done-modal/well-done-modal';
 import { Router } from '@angular/router';
 import { Spinner } from '../shared/spinner/spinner';
-import { HttpErrorResponse } from '@angular/common/http';
 import { Notifications } from '../shared/toast/notifications';
+import { EN_PATTERN, UA_PATTERN } from '../words/word-patterns';
 
 @Component({
   imports: [TitleCasePipe, ProgressBar, ReactiveFormsModule, Spinner],
@@ -36,7 +41,14 @@ export class Training {
   protected readonly isLoading = signal(false);
   protected readonly error = signal<string | null>(null);
   private readonly dialog = inject(Dialog);
-  protected readonly answer = new FormControl('', { nonNullable: true });
+  private readonly wordPattern: ValidatorFn = (control) => {
+    const regex = this.currTask()?.task === 'ua' ? UA_PATTERN : EN_PATTERN;
+    return Validators.pattern(regex)(control);
+  };
+  protected readonly answer = new FormControl('', {
+    nonNullable: true,
+    validators: this.wordPattern,
+  });
 
   constructor() {
     this.isLoading.set(true);

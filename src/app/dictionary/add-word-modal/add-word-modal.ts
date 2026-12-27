@@ -13,6 +13,7 @@ import { WordOwn, WordRequest } from '../../models';
 import { HttpErrorResponse } from '@angular/common/http';
 import { finalize } from 'rxjs';
 import { ModalLayout } from '../../shared/modal-layout/modal-layout';
+import { EN_PATTERN, UA_PATTERN } from '../../words/word-patterns';
 
 @Component({
   imports: [ReactiveFormsModule, CategoryPicker, WordFields, ModalLayout],
@@ -34,17 +35,11 @@ export class AddWordModal {
     isIrregular: new FormControl(false, { nonNullable: true }),
     ua: new FormControl('', {
       nonNullable: true,
-      validators: [
-        Validators.required,
-        Validators.pattern(/^(?![A-Za-z])[А-ЯІЄЇҐґа-яієїʼ\s]+$/u),
-      ],
+      validators: [Validators.required, Validators.pattern(UA_PATTERN)],
     }),
     en: new FormControl('', {
       nonNullable: true,
-      validators: [
-        Validators.required,
-        Validators.pattern(/^\b[A-Za-z'-]+(?:\s+[A-Za-z'-]+)*$/),
-      ],
+      validators: [Validators.required, Validators.pattern(EN_PATTERN)],
     }),
   });
 
