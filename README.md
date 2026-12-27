@@ -3,7 +3,7 @@
 A web app for learning English words: build your own dictionary, pick new words
 from a shared list and train them in both directions, English and Ukrainian.
 
-**[Live demo](vocab-builder-ng.vercel.app)**
+**[Live demo](https://vocab-builder-ng.vercel.app)**
 
 ![Dictionary page](docs/dictionary.png)
 
@@ -43,7 +43,7 @@ Pages are lazy loaded, which made the initial bundle 42.5% smaller.
 
 **Why I wrote my own toast**
 
-I needed only toast, so I didn't want to add a whole library. It also helped me understand how that notifications work. 
+I only needed toast, so I didn't want to add a whole library. It also helped me understand how notifications work. 
 
 ## Run locally
 
