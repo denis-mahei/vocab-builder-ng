@@ -25,7 +25,7 @@
           @if (email.hasError('required')) {
             <p class="input__hint input__hint--error">Email is required!</p>
           }
-          @if (email.hasError('email')) {
+          @if (email.hasError('pattern')) {
             <p class="input__hint input__hint--error">
               Enter a valid email, e.g. name&#64;mail.com
             </p>
@@ -95,8 +95,14 @@
       }
     </div>
   </div>
-  <button type="submit" class="btn btn--primary" [disabled]="loginForm.invalid">
-    Login
+  <button type="submit"
+          class="btn btn--primary"
+          [disabled]="loginForm.invalid || isPending()">
+    @if (isPending()) {
+      Submitting...
+    } @else {
+      Login
+    }
   </button>
 </form>
 <a routerLink="/register" class="link">Register</a>

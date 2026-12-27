@@ -30,6 +30,8 @@ import { CdkMenu, CdkMenuItem, CdkMenuTrigger } from '@angular/cdk/menu';
 import { ProgressBar } from '../shared/progress-bar/progress-bar';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Spinner } from '../shared/spinner/spinner';
+import { HttpErrorResponse } from '@angular/common/http';
+import { Notifications } from '../shared/toast/notifications';
 
 @Component({
   imports: [
@@ -55,20 +57,20 @@ export class Dictionary {
   private readonly router = inject(Router);
   protected readonly statisticsService = inject(Statistics);
   protected readonly categoriesService = inject(Categories);
+  private readonly notify = inject(Notifications);
   protected readonly searchWords = wordsFiltersForm();
   private readonly dialog = inject(Dialog);
-  readonly words = signal<WordOwn[]>([]);
-  readonly totalPages = signal<number>(1);
-  readonly pageNumber = signal<number>(1);
+  protected readonly words = signal<WordOwn[]>([]);
+  protected readonly totalPages = signal<number>(1);
+  protected readonly pageNumber = signal<number>(1);
+  protected readonly isLoading = signal(true);
+  protected readonly error = signal<string | null>(null);
 
-  isLoading = signal(true);
-  error = signal<string | null>(null);
-
-  onPageChange(page: number) {
+  protected onPageChange(page: number) {
     this.pageNumber.set(page);
     this.reload$.next();
   }
-  onWordDelete({ _id, en }: Pick<WordOwn, '_id' | 'en'>) {
+  protected onWordDelete({ _id, en }: Pick<WordOwn, '_id' | 'en'>) {
     const dialogRef = this.dialog.open(ConfirmDialog, {
       ariaLabelledBy: 'confirm-delete-title',
       panelClass: 'modal-panel',
@@ -81,10 +83,17 @@ export class Dictionary {
           this.statisticsService.refresh();
           this.reload$.next();
         },
+        error: (err) => {
+          if (err instanceof HttpErrorResponse) {
+            this.notify.showError(
+              "Couldn't delete the word. Please try again.",
+            );
+          }
+        },
       });
     });
   }
-  onWordEdit(word: WordOwn) {
+  protected onWordEdit(word: WordOwn) {
     const dialogRef = this.dialog.open(EditWordModal, {
       ariaLabelledBy: 'edit-word-dialog-title',
       panelClass: 'modal-panel',
@@ -96,7 +105,7 @@ export class Dictionary {
     });
   }
 
-  addWordDialog(): void {
+  protected addWordDialog(): void {
     const dialogRef = this.dialog.open(AddWordModal, {
       panelClass: 'modal-panel',
       ariaLabelledBy: 'add-word-dialog-title',

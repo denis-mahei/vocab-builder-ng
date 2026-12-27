@@ -1,15 +1,22 @@
-import { Component, inject, signal, computed } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
 import { Answer, Task } from '../models';
 import { Words } from '../words/words';
 import { _IdGenerator } from '@angular/cdk/a11y';
 import { TitleCasePipe } from '@angular/common';
 import { ProgressBar } from '../shared/progress-bar/progress-bar';
-import { FormControl, ReactiveFormsModule } from '@angular/forms';
+import {
+  FormControl,
+  ReactiveFormsModule,
+  ValidatorFn,
+  Validators,
+} from '@angular/forms';
 import { finalize } from 'rxjs';
 import { Dialog } from '@angular/cdk/dialog';
 import { WellDoneModal } from './well-done-modal/well-done-modal';
 import { Router } from '@angular/router';
 import { Spinner } from '../shared/spinner/spinner';
+import { Notifications } from '../shared/toast/notifications';
+import { EN_PATTERN, UA_PATTERN } from '../words/word-patterns';
 
 @Component({
   imports: [TitleCasePipe, ProgressBar, ReactiveFormsModule, Spinner],
@@ -21,6 +28,7 @@ export class Training {
   private readonly wordsService = inject(Words);
   private readonly router = inject(Router);
   protected readonly labelId = inject(_IdGenerator).getId('word-');
+  private readonly notify = inject(Notifications);
   protected readonly answers = signal<Answer[]>([]);
   protected readonly tasks = signal<Task[]>([]);
   protected readonly currIdx = signal(0);
@@ -31,8 +39,16 @@ export class Training {
   });
   protected readonly isPending = signal(false);
   protected readonly isLoading = signal(false);
+  protected readonly error = signal<string | null>(null);
   private readonly dialog = inject(Dialog);
-  protected readonly answer = new FormControl('', { nonNullable: true });
+  private readonly wordPattern: ValidatorFn = (control) => {
+    const regex = this.currTask()?.task === 'ua' ? UA_PATTERN : EN_PATTERN;
+    return Validators.pattern(regex)(control);
+  };
+  protected readonly answer = new FormControl('', {
+    nonNullable: true,
+    validators: this.wordPattern,
+  });
 
   constructor() {
     this.isLoading.set(true);
@@ -41,27 +57,34 @@ export class Training {
       .pipe(finalize(() => this.isLoading.set(false)))
       .subscribe({
         next: (data) => this.tasks.set(data),
+        error: () => {
+          this.error.set("Couldn't load your training");
+        },
       });
   }
 
-  private addCurrentAnswer() {
+  private buildAnswer(): Answer | null {
     const task = this.currTask();
     const translation = this.answer.value.trim();
-    const newAnswer =
-      task.task === 'en'
-        ? {
-            _id: task._id,
-            ua: task.ua,
-            en: translation,
-            task: task.task,
-          }
-        : {
-            _id: task._id,
-            ua: translation,
-            en: task.en,
-            task: task.task,
-          };
-    if (translation) {
+    if (!translation) return null;
+    return task.task === 'en'
+      ? {
+          _id: task._id,
+          ua: task.ua,
+          en: translation,
+          task: task.task,
+        }
+      : {
+          _id: task._id,
+          ua: translation,
+          en: task.en,
+          task: task.task,
+        };
+  }
+
+  private addCurrentAnswer() {
+    const newAnswer = this.buildAnswer();
+    if (newAnswer) {
       this.answers.update((value) => [...value, newAnswer]);
     }
   }
@@ -72,9 +95,10 @@ export class Training {
 
   protected save() {
     this.isPending.set(true);
-    this.addCurrentAnswer();
+    const newAnswer = this.buildAnswer();
+    const arr = newAnswer ? [...this.answers(), newAnswer] : this.answers();
     this.wordsService
-      .sendAnswers(this.answers())
+      .sendAnswers(arr)
       .pipe(finalize(() => this.isPending.set(false)))
       .subscribe({
         next: (data) => {
@@ -86,6 +110,7 @@ export class Training {
             this.toDictionary();
           });
         },
+        error: () => this.notify.showError("Couldn't save your answers."),
       });
   }
 

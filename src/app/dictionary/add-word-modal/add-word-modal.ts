@@ -13,6 +13,7 @@ import { WordOwn, WordRequest } from '../../models';
 import { HttpErrorResponse } from '@angular/common/http';
 import { finalize } from 'rxjs';
 import { ModalLayout } from '../../shared/modal-layout/modal-layout';
+import { EN_PATTERN, UA_PATTERN } from '../../words/word-patterns';
 
 @Component({
   imports: [ReactiveFormsModule, CategoryPicker, WordFields, ModalLayout],
@@ -22,11 +23,11 @@ import { ModalLayout } from '../../shared/modal-layout/modal-layout';
 })
 export class AddWordModal {
   private readonly wordService = inject(Words);
-  readonly dialogRef = inject<DialogRef<WordOwn>>(DialogRef);
-  readonly data = inject(DIALOG_DATA);
-  readonly error = signal<string | null>(null);
-  readonly isPending = signal<boolean>(false);
-  readonly form = new FormGroup({
+  private readonly dialogRef = inject<DialogRef<WordOwn>>(DialogRef);
+  private readonly data = inject(DIALOG_DATA);
+  protected readonly error = signal<string | null>(null);
+  protected readonly isPending = signal<boolean>(false);
+  protected readonly form = new FormGroup({
     category: new FormControl('', {
       nonNullable: true,
       validators: [Validators.required],
@@ -34,25 +35,19 @@ export class AddWordModal {
     isIrregular: new FormControl(false, { nonNullable: true }),
     ua: new FormControl('', {
       nonNullable: true,
-      validators: [
-        Validators.required,
-        Validators.pattern(/^(?![A-Za-z])[А-ЯІЄЇҐґа-яієїʼ\s]+$/u),
-      ],
+      validators: [Validators.required, Validators.pattern(UA_PATTERN)],
     }),
     en: new FormControl('', {
       nonNullable: true,
-      validators: [
-        Validators.required,
-        Validators.pattern(/^\b[A-Za-z'-]+(?:\s+[A-Za-z'-]+)*$/),
-      ],
+      validators: [Validators.required, Validators.pattern(EN_PATTERN)],
     }),
   });
 
-  closeModal(): void {
+  protected closeModal(): void {
     this.dialogRef.close();
   }
 
-  addWord(word: WordRequest) {
+  private addWord(word: WordRequest) {
     this.error.set(null);
     this.isPending.set(true);
     this.wordService
@@ -74,7 +69,7 @@ export class AddWordModal {
       });
   }
 
-  onSubmit() {
+  protected onSubmit() {
     if (this.form.invalid) {
       this.form.markAllAsTouched();
       return;
