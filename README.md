@@ -1,59 +1,59 @@
-# VocabBuilderNg
+# Vocab Builder
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.2.3.
+A web app for learning English words: build your own dictionary, pick new words
+from a shared list and train them in both directions, English and Ukrainian.
 
-## Development server
+**[Live demo](vocab-builder-ng.vercel.app)**
 
-To start a local development server, run:
+![Dictionary page](docs/dictionary.png)
+
+## Features
+
+- Registration and login, private pages are closed with route guards
+- Personal dictionary: add, edit and delete words
+- Search, filter by category and pagination
+- Recommended words that can be added to your dictionary in one click
+- Training with a results screen: correct answers and mistakes
+- Clear error messages for failed requests
+
+## Tech stack
+
+- Angular 22: standalone components, signals, Reactive Forms
+- RxJS
+- Angular CDK for dialogs and menus
+- SCSS, no UI library
+- Vercel
+
+## Lighthouse
+
+![Lighthouse report](docs/lighthouse.png)
+
+Pages are lazy loaded, which made the initial bundle 42.5% smaller.
+
+## Decisions
+
+**Where to show an error**
+
+- If a list fails to load, the error is shown instead of the table, because
+  there is no content to show.
+- If an action fails (delete, save), the app shows a toast, because the page
+  content is still there.
+- If a form in a modal fails, the error stays inside the modal, so the user
+  doesn't lose their input.
+
+**Why I wrote my own toast**
+
+I needed only toast, so I didn't want to add a whole library. It also helped me understand how that notifications work. 
+
+## Run locally
 
 ```bash
-ng serve
+git clone https://github.com/denis-mahei/vocab-builder-ng.git
+cd vocab-builder-ng
+npm install
+npm start
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+Open `http://localhost:4200`.
 
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+The backend is provided by GoIT, so no extra setup is needed.
