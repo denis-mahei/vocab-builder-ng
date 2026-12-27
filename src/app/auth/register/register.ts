@@ -76,7 +76,7 @@ export class Register {
 
   protected onSubmit() {
     this.isPending.set(true);
-    this.notify.clearError();
+    this.notify.hideToast();
     this.auth
       .signUp(this.registerForm.getRawValue())
       .pipe(finalize(() => this.isPending.set(false)))

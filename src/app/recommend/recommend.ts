@@ -49,6 +49,7 @@ export class Recommend {
     this.wordsService.addToDictionary(id).subscribe({
       next: () => {
         this.statisticsService.refresh();
+        this.notify.showSuccess('Word added');
       },
       error: (err) => {
         if (err instanceof HttpErrorResponse) {

@@ -6,14 +6,18 @@
 }
 
 .toast {
+  min-width: 312px;
   border-radius: 8px;
   background-color: var(--color-error);
   color: var(--color-white);
   padding: 8px;
   display: flex;
+  justify-content: space-between;
   transition: opacity 0.1s ease-out;
   box-shadow: var(--shadow);
-
+  &--success {
+    background-color: #1ba946;
+  }
   &__body {
     display: flex;
     align-items: center;

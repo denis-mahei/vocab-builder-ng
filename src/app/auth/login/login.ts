@@ -63,7 +63,7 @@ export class Login {
 
   protected onSubmit() {
     this.isPending.set(true);
-    this.notify.clearError();
+    this.notify.hideToast();
     this.auth
       .signIn(this.loginForm.getRawValue())
       .pipe(finalize(() => this.isPending.set(false)))
