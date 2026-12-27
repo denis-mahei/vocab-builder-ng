@@ -51,24 +51,28 @@ export class Training {
       });
   }
 
-  private addCurrentAnswer() {
+  private buildAnswer(): Answer | null {
     const task = this.currTask();
     const translation = this.answer.value.trim();
-    const newAnswer =
-      task.task === 'en'
-        ? {
-            _id: task._id,
-            ua: task.ua,
-            en: translation,
-            task: task.task,
-          }
-        : {
-            _id: task._id,
-            ua: translation,
-            en: task.en,
-            task: task.task,
-          };
-    if (translation) {
+    if (!translation) return null;
+    return task.task === 'en'
+      ? {
+          _id: task._id,
+          ua: task.ua,
+          en: translation,
+          task: task.task,
+        }
+      : {
+          _id: task._id,
+          ua: translation,
+          en: task.en,
+          task: task.task,
+        };
+  }
+
+  private addCurrentAnswer() {
+    const newAnswer = this.buildAnswer();
+    if (newAnswer) {
       this.answers.update((value) => [...value, newAnswer]);
     }
   }
@@ -79,9 +83,10 @@ export class Training {
 
   protected save() {
     this.isPending.set(true);
-    this.addCurrentAnswer();
+    const newAnswer = this.buildAnswer();
+    const arr = newAnswer ? [...this.answers(), newAnswer] : this.answers();
     this.wordsService
-      .sendAnswers(this.answers())
+      .sendAnswers(arr)
       .pipe(finalize(() => this.isPending.set(false)))
       .subscribe({
         next: (data) => {
@@ -93,7 +98,7 @@ export class Training {
             this.toDictionary();
           });
         },
-        error: () => this.notify.showError("Couldn\'t save your answers."),
+        error: () => this.notify.showError("Couldn't save your answers."),
       });
   }
 
