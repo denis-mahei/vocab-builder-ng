@@ -54,7 +54,7 @@ export class Recommend {
       error: (err) => {
         if (err instanceof HttpErrorResponse) {
           if (err.status === 409) {
-            this.notify.showError(`${en} word exists`);
+            this.notify.showError(`"${en}" is already in your dictionary`);
           } else {
             this.notify.showError('Oops! Something went wrong.');
           }

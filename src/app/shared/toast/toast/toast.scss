@@ -1,4 +1,7 @@
 :host {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
   position: fixed;
   top: 15px;
   right: 15px;
@@ -16,7 +19,7 @@
   transition: opacity 0.1s ease-out;
   box-shadow: var(--shadow);
   &--success {
-    background-color: #1ba946;
+    background-color: #1e7d3a;
   }
   &__body {
     display: flex;
@@ -39,26 +42,43 @@
 }
 .destroy {
   animation: 0.2s ease-out slide-out;
+  overflow: hidden;
+  @media (prefers-reduced-motion: reduce) {
+    animation-duration: 1ms;
+  }
 }
 
 @keyframes slide-in {
-  from {
+  0% {
     transform: translateX(100%);
     opacity: 0;
   }
-  to {
-    transform: translateX(0%);
+  90% {
+    transform: translateX(-40px);
     opacity: 1;
+  }
+  100% {
+    transform: translateX(0%);
   }
 }
 
 @keyframes slide-out {
-  from {
-    transform: translateX(0%);
+  0% {
+    transform: translateX(0);
+    max-height: 100px;
     opacity: 1;
   }
-  to {
+  50% {
+    transform: translateX(40px);
+    max-height: 100px;
+    opacity: .5;
+  }
+  100% {
     transform: translateX(100%);
     opacity: 0;
+    max-height: 0;
+    padding-top: 0;
+    padding-bottom: 0;
+    margin-bottom: -10px;
   }
 }
