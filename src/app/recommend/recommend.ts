@@ -25,15 +25,16 @@ import { HttpErrorResponse } from '@angular/common/http';
 import { Pagination } from '../shared/pagination/pagination';
 import { Spinner } from '../shared/spinner/spinner';
 import { Notifications } from '../shared/toast/notifications';
+import { ErrorState } from '../shared/error-state/error-state';
 
 @Component({
-  imports: [Dashboard, WordsTable, Pagination, Spinner],
+  imports: [Dashboard, WordsTable, Pagination, Spinner, ErrorState],
   selector: 'app-recommend',
   styleUrl: './recommend.scss',
   templateUrl: './recommend.html',
 })
 export class Recommend {
-  private readonly reload$ = new Subject<void>();
+  protected readonly reload$ = new Subject<void>();
   protected readonly statisticsService = inject(Statistics);
   protected readonly categoriesService = inject(Categories);
   private readonly wordsService = inject(Words);
@@ -56,7 +57,7 @@ export class Recommend {
           if (err.status === 409) {
             this.notify.showError(`"${en}" is already in your dictionary`);
           } else {
-            this.notify.showError('Oops! Something went wrong.');
+            this.notify.showError("Couldn't load your words");
           }
         }
       },

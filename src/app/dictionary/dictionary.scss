@@ -1,11 +1,6 @@
 @use "breakpoints" as *;
 
 .dictionary {
-  &__status {
-    text-align: center;
-    padding: 10px;
-    font-size: 24px;
-  }
   &__progress-cell {
       display: flex;
     justify-content: center;

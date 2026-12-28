@@ -15,9 +15,7 @@
   @if (isLoading()) {
     <app-spinner/>
   } @else if (error()) {
-    <p class="dictionary__status dictionary__status--error" role="alert">
-      {{ error() }}
-    </p>
+    <app-error-state [errorMessage]="error()" (retry)="reload$.next()"/>
   } @else {
     <app-words-table
       [words]="words()"
