@@ -91,3 +91,9 @@ export interface Answer {
 export interface AnswerResponse extends Answer {
   isDone: boolean;
 }
+
+export interface ToastMessage {
+  id: number;
+  msg: string;
+  type: 'error' | 'success';
+}

@@ -4,7 +4,7 @@ import { Dashboard } from '../shared/dashboard/dashboard';
 import { Categories } from '../words/categories';
 import { wordsFiltersForm } from '../words/words-filters-form';
 import { Words } from '../words/words';
-import { Word, WordsParams } from '../models';
+import { Word, WordOwn, WordsParams } from '../models';
 import {
   catchError,
   debounceTime,
@@ -45,15 +45,16 @@ export class Recommend {
   protected readonly isLoading = signal(true);
   protected readonly error = signal<string | null>(null);
 
-  protected addWord(id: string) {
-    this.wordsService.addToDictionary(id).subscribe({
+  protected addWord({ _id, en }: Pick<WordOwn, '_id' | 'en'>) {
+    this.wordsService.addToDictionary(_id).subscribe({
       next: () => {
         this.statisticsService.refresh();
+        this.notify.showSuccess(`Word ${en} was added`);
       },
       error: (err) => {
         if (err instanceof HttpErrorResponse) {
           if (err.status === 409) {
-            this.notify.showError('Such a word exists');
+            this.notify.showError(`"${en}" is already in your dictionary`);
           } else {
             this.notify.showError('Oops! Something went wrong.');
           }
