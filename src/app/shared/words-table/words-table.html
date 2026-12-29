@@ -45,7 +45,7 @@
             class="table__th--category"
             [class.table__th--mobile-hidden]="hideCategoryMobile()"
           >
-            {{ word.category | titlecase }}
+            {{ word.category | capitalize }}
           </td>
           @if (progress()) {
             <td>

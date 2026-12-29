@@ -2,7 +2,6 @@ import { Component, computed, inject, signal } from '@angular/core';
 import { Answer, Task } from '../models';
 import { Words } from '../words/words';
 import { _IdGenerator } from '@angular/cdk/a11y';
-import { TitleCasePipe } from '@angular/common';
 import { ProgressBar } from '../shared/progress-bar/progress-bar';
 import {
   FormControl,
@@ -19,7 +18,7 @@ import { Notifications } from '../shared/toast/notifications';
 import { EN_PATTERN, UA_PATTERN } from '../words/word-patterns';
 
 @Component({
-  imports: [TitleCasePipe, ProgressBar, ReactiveFormsModule, Spinner],
+  imports: [ProgressBar, ReactiveFormsModule, Spinner],
   selector: 'app-training',
   styleUrl: './training.scss',
   templateUrl: './training.html',

@@ -1,9 +1,10 @@
 import { Component, input, TemplateRef } from '@angular/core';
 import { Word } from '../../models';
-import { NgTemplateOutlet, TitleCasePipe } from '@angular/common';
+import { NgTemplateOutlet } from '@angular/common';
+import { CapitalizePipe } from '../capitalize/capitalize-pipe';
 
 @Component({
-  imports: [NgTemplateOutlet, TitleCasePipe],
+  imports: [NgTemplateOutlet, CapitalizePipe],
   selector: 'app-words-table',
   styleUrl: './words-table.scss',
   templateUrl: './words-table.html',

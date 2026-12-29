@@ -17,7 +17,7 @@
           Categories
         </option>
         @for (c of categories(); track c) {
-          <option [value]="c">{{ c | titlecase }}</option>
+          <option [value]="c">{{ c | capitalize }}</option>
         }
       </select>
       <svg
