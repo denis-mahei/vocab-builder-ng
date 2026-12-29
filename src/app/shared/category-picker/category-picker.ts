@@ -1,10 +1,10 @@
 import { Component, inject, input } from '@angular/core';
 import { FormGroup, ReactiveFormsModule } from '@angular/forms';
-import { TitleCasePipe } from '@angular/common';
 import { _IdGenerator } from '@angular/cdk/a11y';
+import { CapitalizePipe } from '../capitalize/capitalize-pipe';
 
 @Component({
-  imports: [ReactiveFormsModule, TitleCasePipe],
+  imports: [ReactiveFormsModule, CapitalizePipe],
   selector: 'app-category-picker',
   styleUrl: './category-picker.scss',
   templateUrl: './category-picker.html',

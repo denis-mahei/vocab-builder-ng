@@ -2,7 +2,7 @@
   @if (isLoading()) {
     <app-spinner />
   } @else if (error()) {
-    <p style="text-align: center; margin: 24px">{{ error() }}</p>
+    <app-error-state [errorMessage]="error()" (retry)="loadTasks()"/>
   } @else {
     @if (tasks().length) {
       <app-progress-bar [progress]="percentage()" class="training__progress">
@@ -69,7 +69,7 @@
         </div>
         <div class="training-card training-card--word">
           @if (task.task === 'en') {
-            <p class="training-card__word">{{ task.ua | titlecase }}</p>
+            <p class="training-card__word">{{ task.ua }}</p>
             <div class="training-card__lang">
               <svg class="training-card__flag" aria-hidden="true">
                 <use href="/icons/sprite.svg#flag-ua"></use>
@@ -77,7 +77,7 @@
               <span class="training-card__lang-name">Ukrainian</span>
             </div>
           } @else {
-            <p class="training-card__word">{{ task.en | titlecase }}</p>
+            <p class="training-card__word">{{ task.en }}</p>
             <div class="training-card__lang">
               <svg aria-hidden="true" class="training-card__flag">
                 <use href="/icons/sprite.svg#flag-en"></use>

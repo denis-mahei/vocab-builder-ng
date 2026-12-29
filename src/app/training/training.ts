@@ -1,8 +1,7 @@
-import { Component, computed, inject, signal } from '@angular/core';
+import { Component, computed, inject, OnInit, signal } from '@angular/core';
 import { Answer, Task } from '../models';
 import { Words } from '../words/words';
 import { _IdGenerator } from '@angular/cdk/a11y';
-import { TitleCasePipe } from '@angular/common';
 import { ProgressBar } from '../shared/progress-bar/progress-bar';
 import {
   FormControl,
@@ -17,14 +16,15 @@ import { Router } from '@angular/router';
 import { Spinner } from '../shared/spinner/spinner';
 import { Notifications } from '../shared/toast/notifications';
 import { EN_PATTERN, UA_PATTERN } from '../words/word-patterns';
+import { ErrorState } from '../shared/error-state/error-state';
 
 @Component({
-  imports: [TitleCasePipe, ProgressBar, ReactiveFormsModule, Spinner],
+  imports: [ProgressBar, ReactiveFormsModule, Spinner, ErrorState],
   selector: 'app-training',
   styleUrl: './training.scss',
   templateUrl: './training.html',
 })
-export class Training {
+export class Training implements OnInit {
   private readonly wordsService = inject(Words);
   private readonly router = inject(Router);
   protected readonly labelId = inject(_IdGenerator).getId('word-');
@@ -50,8 +50,9 @@ export class Training {
     validators: this.wordPattern,
   });
 
-  constructor() {
+  protected loadTasks() {
     this.isLoading.set(true);
+    this.error.set(null)
     this.wordsService
       .fetchTasks()
       .pipe(finalize(() => this.isLoading.set(false)))
@@ -61,6 +62,10 @@ export class Training {
           this.error.set("Couldn't load your training");
         },
       });
+  }
+
+  ngOnInit() {
+    this.loadTasks()
   }
 
   private buildAnswer(): Answer | null {

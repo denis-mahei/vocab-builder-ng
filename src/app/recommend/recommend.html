@@ -7,19 +7,25 @@
   />
   @if (isLoading()) {
     <app-spinner />
-  } @else if (error()) {
-    <p>{{ error() }}</p>
+  }
+  @if (error()) {
+    <app-error-state [errorMessage]="error()" (retry)="reload$.next()" />
   } @else {
     <app-words-table
       [words]="words()"
       [actions]="wordActions"
       [hideCategoryMobile]="false"
+      [loadingTable]="isLoading()"
+      [emptyTable]="
+        (searchWords.value.term?.trim() ||
+        searchWords.value.category) && 'Nothing found'
+      "
     />
     <ng-template #wordActions let-word>
       <button
         type="button"
         class="text-btn recommend__add-word"
-        (click)="addWord({_id: word._id, en: word.en})"
+        (click)="addWord({ _id: word._id, en: word.en })"
       >
         <span class="recommend__btn-title">Add to dictionary</span>
         <svg width="20" height="20" aria-hidden="true" class="text-btn__icon">

@@ -13,16 +13,18 @@
     </button>
   </app-dashboard>
   @if (isLoading()) {
-    <app-spinner/>
-  } @else if (error()) {
-    <p class="dictionary__status dictionary__status--error" role="alert">
-      {{ error() }}
-    </p>
+    <app-spinner />
+  }
+
+  @if (error()) {
+    <app-error-state [errorMessage]="error()" (retry)="reload$.next()" />
   } @else {
     <app-words-table
       [words]="words()"
       [actions]="wordActions"
       [progress]="wordProgress"
+      [loadingTable]="isLoading()"
+      [emptyTable]="searchWords.value.term?.trim() || searchWords.value.category ? 'Nothing found' : 'No words yet!'"
     />
     <ng-template #wordProgress let-word>
       <div class="dictionary__progress-cell">

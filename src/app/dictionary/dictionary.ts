@@ -32,6 +32,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { Spinner } from '../shared/spinner/spinner';
 import { HttpErrorResponse } from '@angular/common/http';
 import { Notifications } from '../shared/toast/notifications';
+import { ErrorState } from '../shared/error-state/error-state';
 
 @Component({
   imports: [
@@ -45,13 +46,14 @@ import { Notifications } from '../shared/toast/notifications';
     CdkMenuItem,
     ProgressBar,
     Spinner,
+    ErrorState,
   ],
   selector: 'app-dictionary',
   styleUrl: './dictionary.scss',
   templateUrl: './dictionary.html',
 })
 export class Dictionary {
-  private readonly reload$ = new Subject<void>();
+  protected readonly reload$ = new Subject<void>();
   private readonly wordsService = inject(Words);
   private readonly activatedRoute = inject(ActivatedRoute);
   private readonly router = inject(Router);
@@ -143,19 +145,28 @@ export class Dictionary {
       .pipe(
         startWith(this.searchWords.getRawValue()),
         map((filters): WordsParams => wordsParams(filters, this.pageNumber())),
-        tap(() => this.error.set(null)),
+        tap(() => {
+          this.isLoading.set(true);
+          this.error.set(null);
+        }),
         switchMap((params) =>
           this.wordsService.fetchOwnWords(params).pipe(
             catchError(() => {
-              this.error.set('Oops, something went wrong');
+              this.error.set("Couldn't load your words");
               return EMPTY;
             }),
-            finalize(() => this.isLoading.set(false)),
+            finalize(() => {
+              this.isLoading.set(false);
+            }),
           ),
         ),
         takeUntilDestroyed(),
       )
       .subscribe(({ results, totalPages }) => {
+        if (this.pageNumber() > 1 && !results.length) {
+          this.onPageChange(this.pageNumber() - 1);
+          return;
+        }
         this.words.set(results);
         this.totalPages.set(totalPages);
       });
