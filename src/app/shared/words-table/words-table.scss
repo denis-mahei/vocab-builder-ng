@@ -2,11 +2,13 @@
 
 .table-wrapper {
   margin-bottom: 32px;
+  min-height: 400px;
   @include tablet {
     background-color: var(--color-white);
     padding: 18px;
     border-radius: 15px;
     margin-bottom: 28px;
+    min-height: 609px;
   }
 }
 
@@ -15,6 +17,7 @@
   table-layout: fixed;
   border-collapse: separate;
   border-spacing: 0;
+  transition: opacity 0.2s;
 
   &__th {
     font-weight: 500;
@@ -124,6 +127,16 @@
       justify-content: space-between;
     }
   }
+  &__no-words {
+    font-size: 24px;
+    text-align: center;
+    padding: 80px 0;
+    color: var(--color-text-muted);
+  }
+  &--dimmed {
+    opacity: 0.5;
+    pointer-events: none;
+  }
 }
 
 th,
@@ -155,4 +168,3 @@ td {
     font-size: 20px;
   }
 }
-

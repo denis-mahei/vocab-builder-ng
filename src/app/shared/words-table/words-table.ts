@@ -14,4 +14,6 @@ export class WordsTable {
   readonly actions = input<TemplateRef<{ $implicit: Word }>>();
   readonly progress = input<TemplateRef<{ $implicit: Word }>>();
   readonly hideCategoryMobile = input<boolean>(true);
+  readonly loadingTable = input<boolean>();
+  readonly emptyTable = input<string>();
 }

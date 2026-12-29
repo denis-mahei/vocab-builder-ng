@@ -145,14 +145,19 @@ export class Dictionary {
       .pipe(
         startWith(this.searchWords.getRawValue()),
         map((filters): WordsParams => wordsParams(filters, this.pageNumber())),
-        tap(() => this.error.set(null)),
+        tap(() => {
+          this.isLoading.set(true);
+          this.error.set(null);
+        }),
         switchMap((params) =>
           this.wordsService.fetchOwnWords(params).pipe(
             catchError(() => {
               this.error.set("Couldn't load your words");
               return EMPTY;
             }),
-            finalize(() => this.isLoading.set(false)),
+            finalize(() => {
+              this.isLoading.set(false);
+            }),
           ),
         ),
         takeUntilDestroyed(),

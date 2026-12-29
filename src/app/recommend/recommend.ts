@@ -91,7 +91,10 @@ export class Recommend {
     merge(filters$, refreshed$)
       .pipe(
         startWith(this.searchWords.getRawValue()),
-        tap(() => this.error.set(null)),
+        tap(() => {
+          this.isLoading.set(true);
+          this.error.set(null);
+        }),
         map((filters): WordsParams => wordsParams(filters, this.pageNumber())),
         switchMap((params) =>
           this.wordsService.fetchAllWords(params).pipe(
