@@ -158,6 +158,10 @@ export class Dictionary {
         takeUntilDestroyed(),
       )
       .subscribe(({ results, totalPages }) => {
+        if (this.pageNumber() > 1 && !results.length) {
+          this.onPageChange(this.pageNumber() - 1);
+          return;
+        }
         this.words.set(results);
         this.totalPages.set(totalPages);
       });
