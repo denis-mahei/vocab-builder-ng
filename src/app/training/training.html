@@ -17,6 +17,7 @@
           </label>
           <div>
             <input
+              (keydown.enter)="onEnter()"
               type="text"
               [id]="`${labelId}`"
               placeholder="Enter the translation"

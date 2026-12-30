@@ -52,7 +52,7 @@ export class Training implements OnInit {
 
   protected loadTasks() {
     this.isLoading.set(true);
-    this.error.set(null)
+    this.error.set(null);
     this.wordsService
       .fetchTasks()
       .pipe(finalize(() => this.isLoading.set(false)))
@@ -65,7 +65,7 @@ export class Training implements OnInit {
   }
 
   ngOnInit() {
-    this.loadTasks()
+    this.loadTasks();
   }
 
   private buildAnswer(): Answer | null {
@@ -123,6 +123,17 @@ export class Training implements OnInit {
     this.addCurrentAnswer();
     this.currIdx.update((value) => value + 1);
     this.answer.reset();
+  }
+
+  protected onEnter() {
+    if (!this.answer.value.trim() || this.answer.invalid || this.isPending())
+      return;
+
+    if (this.currIdx() < this.tasks().length - 1) {
+      this.nextTask();
+    } else {
+      this.save();
+    }
   }
 
   protected navigateToModal() {
