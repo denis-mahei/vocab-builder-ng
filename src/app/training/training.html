@@ -17,11 +17,14 @@
           </label>
           <div>
             <input
+              (keydown.enter)="onEnter()"
               type="text"
               [id]="`${labelId}`"
               placeholder="Enter the translation"
               class="training-card__input"
               [formControl]="answer"
+              appAutofocus
+              #answerInput
             />
             @if (answer.hasError('pattern')) {
               @if (task.task === 'en') {

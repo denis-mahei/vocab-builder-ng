@@ -1,4 +1,12 @@
-import { Component, computed, inject, OnInit, signal } from '@angular/core';
+import {
+  Component,
+  computed,
+  ElementRef,
+  inject,
+  OnInit,
+  signal,
+  viewChild,
+} from '@angular/core';
 import { Answer, Task } from '../models';
 import { Words } from '../words/words';
 import { _IdGenerator } from '@angular/cdk/a11y';
@@ -17,9 +25,10 @@ import { Spinner } from '../shared/spinner/spinner';
 import { Notifications } from '../shared/toast/notifications';
 import { EN_PATTERN, UA_PATTERN } from '../words/word-patterns';
 import { ErrorState } from '../shared/error-state/error-state';
+import { Autofocus } from '../shared/autofocus/autofocus';
 
 @Component({
-  imports: [ProgressBar, ReactiveFormsModule, Spinner, ErrorState],
+  imports: [ProgressBar, ReactiveFormsModule, Spinner, ErrorState, Autofocus],
   selector: 'app-training',
   styleUrl: './training.scss',
   templateUrl: './training.html',
@@ -49,10 +58,11 @@ export class Training implements OnInit {
     nonNullable: true,
     validators: this.wordPattern,
   });
+  private readonly answerInput = viewChild<ElementRef<HTMLInputElement>>('answerInput')
 
   protected loadTasks() {
     this.isLoading.set(true);
-    this.error.set(null)
+    this.error.set(null);
     this.wordsService
       .fetchTasks()
       .pipe(finalize(() => this.isLoading.set(false)))
@@ -65,7 +75,7 @@ export class Training implements OnInit {
   }
 
   ngOnInit() {
-    this.loadTasks()
+    this.loadTasks();
   }
 
   private buildAnswer(): Answer | null {
@@ -123,6 +133,18 @@ export class Training implements OnInit {
     this.addCurrentAnswer();
     this.currIdx.update((value) => value + 1);
     this.answer.reset();
+    this.answerInput()?.nativeElement.focus();
+  }
+
+  protected onEnter() {
+    if (!this.answer.value.trim() || this.answer.invalid || this.isPending())
+      return;
+
+    if (this.currIdx() < this.tasks().length - 1) {
+      this.nextTask();
+    } else {
+      this.save();
+    }
   }
 
   protected navigateToModal() {
