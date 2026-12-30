@@ -17,9 +17,10 @@ import { Spinner } from '../shared/spinner/spinner';
 import { Notifications } from '../shared/toast/notifications';
 import { EN_PATTERN, UA_PATTERN } from '../words/word-patterns';
 import { ErrorState } from '../shared/error-state/error-state';
+import { Autofocus } from '../shared/autofocus/autofocus';
 
 @Component({
-  imports: [ProgressBar, ReactiveFormsModule, Spinner, ErrorState],
+  imports: [ProgressBar, ReactiveFormsModule, Spinner, ErrorState, Autofocus],
   selector: 'app-training',
   styleUrl: './training.scss',
   templateUrl: './training.html',

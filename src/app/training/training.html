@@ -23,6 +23,7 @@
               placeholder="Enter the translation"
               class="training-card__input"
               [formControl]="answer"
+              appAutofocus
             />
             @if (answer.hasError('pattern')) {
               @if (task.task === 'en') {
