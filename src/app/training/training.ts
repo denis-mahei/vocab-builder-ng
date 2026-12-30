@@ -1,4 +1,12 @@
-import { Component, computed, inject, OnInit, signal } from '@angular/core';
+import {
+  Component,
+  computed,
+  ElementRef,
+  inject,
+  OnInit,
+  signal,
+  viewChild,
+} from '@angular/core';
 import { Answer, Task } from '../models';
 import { Words } from '../words/words';
 import { _IdGenerator } from '@angular/cdk/a11y';
@@ -50,6 +58,7 @@ export class Training implements OnInit {
     nonNullable: true,
     validators: this.wordPattern,
   });
+  private readonly answerInput = viewChild<ElementRef<HTMLInputElement>>('answerInput')
 
   protected loadTasks() {
     this.isLoading.set(true);
@@ -124,6 +133,7 @@ export class Training implements OnInit {
     this.addCurrentAnswer();
     this.currIdx.update((value) => value + 1);
     this.answer.reset();
+    this.answerInput()?.nativeElement.focus();
   }
 
   protected onEnter() {

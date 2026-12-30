@@ -24,6 +24,7 @@
               class="training-card__input"
               [formControl]="answer"
               appAutofocus
+              #answerInput
             />
             @if (answer.hasError('pattern')) {
               @if (task.task === 'en') {
