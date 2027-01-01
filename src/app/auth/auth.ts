@@ -24,7 +24,10 @@ export class Auth {
       email: user.email,
     });
   }
-
+  clearSession() {
+    localStorage.removeItem('token');
+    this._user.set(null);
+  }
   signUp(credentials: SignUpRequest) {
     return this.http
       .post<AuthResponse>(environment.apiUrl + '/users/signup', credentials)
@@ -51,7 +54,7 @@ export class Auth {
           }),
         ),
         catchError(() => {
-          localStorage.removeItem('token');
+          this.clearSession();
           return of(null);
         }),
       );
@@ -59,8 +62,7 @@ export class Auth {
   signOut() {
     return this.http.post(environment.apiUrl + '/users/signout', null).pipe(
       finalize(() => {
-        localStorage.removeItem('token');
-        this._user.set(null);
+        this.clearSession();
       }),
     );
   }
